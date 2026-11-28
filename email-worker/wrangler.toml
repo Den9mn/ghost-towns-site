@@ -1,0 +1,22 @@
+# Cloudflare Email Worker for ghostpueblos.com. Deploy with: npx wrangler deploy
+name = "ghostpueblos-email"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Den's personal mailbox. Must be a *verified* destination address in Email Routing.
+FORWARD_TO = "REPLACE_WITH_DEN_GMAIL@gmail.com"
+
+[[send_email]]
+name = "FORWARD"
+destination_address = "REPLACE_WITH_DEN_GMAIL@gmail.com"
+
+# Optional: one acknowledgement per sender per day. Create with
+#   npx wrangler kv namespace create REPLIED
+# and paste the id here, then uncomment.
+# [[kv_namespaces]]
+# binding = "REPLIED"
+# id = ""
+
+[observability]
+enabled = true
