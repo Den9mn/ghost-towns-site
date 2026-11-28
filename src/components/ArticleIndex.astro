@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { t, showDrafts } from '../lib/site';
+interface Props { lang: 'es' | 'en' }
+const { lang } = Astro.props;
+const L = t[lang];
+const list = (await getCollection('articles', (a) => a.data.lang === lang && (showDrafts || !a.data.draft)))
+  .sort((a, b) => a.data.title.localeCompare(b.data.title, lang));
+const other = lang === 'es' ? 'en' : 'es';
+---
+<Base lang={lang} title={L.articles} description={L.articlesIntro} altPath={`/${other}/${t[other].articlesPath}/`}
+  jsonld={[{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: L.articles, inLanguage: lang, description: L.articlesIntro,
+    hasPart: list.map((a) => ({ '@type': 'Article', headline: a.data.title, url: new URL(`/${lang}/${L.articlesPath}/${a.data.slug}/`, Astro.site).toString() })) }]}>
+  <h1>{L.articles}</h1>
+  <p>{L.articlesIntro}</p>
+  <ul>{list.map((a) => <li><a href={`/${lang}/${L.articlesPath}/${a.data.slug}/`}>{a.data.title}</a> ({a.data.period}). {a.data.lead}</li>)}</ul>
+</Base>

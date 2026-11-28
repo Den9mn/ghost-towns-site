@@ -68,6 +68,7 @@ const L = t[lang];
     <a class="brand" href={`/${lang}/`}>{SITE_NAME[lang]}</a>
     <nav>
       <a href={`/${lang}/`}>{L.home}</a>
+      <a href={`/${lang}/${L.articlesPath}/`}>{L.articles}</a>
       <a href={`/${lang}/${lang === 'es' ? 'acerca' : 'about'}/`}>{L.about}</a>
       {altPath && <a href={altPath} hreflang={other} lang={other}>{L.otherLang}</a>}
     </nav>

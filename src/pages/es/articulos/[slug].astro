@@ -1,0 +1,15 @@
+---
+import { getCollection, render } from 'astro:content';
+import Article from '../../../layouts/Article.astro';
+import { showDrafts } from '../../../lib/site';
+export async function getStaticPaths() {
+  const all = await getCollection('articles', (a) => showDrafts || !a.data.draft);
+  return all.filter((a) => a.data.lang === 'es').map((article) => {
+    const alt = all.find((o) => o.data.key === article.data.key && o.data.lang !== 'es');
+    return { params: { slug: article.data.slug }, props: { article, alt: alt ? `/${alt.data.lang}/${alt.data.lang === 'es' ? 'articulos' : 'articles'}/${alt.data.slug}/` : undefined } };
+  });
+}
+const { article, alt } = Astro.props;
+const { Content } = await render(article);
+---
+<Article article={article} altPath={alt}><Content /></Article>
