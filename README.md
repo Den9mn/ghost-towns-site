@@ -14,7 +14,7 @@ Deploys: every push to `main` builds on Cloudflare Pages (project `ghost-towns-s
 
 ## Private stats page (/observatorio/)
 
-A private dashboard with Cloudflare AI-crawler activity, Search Console and GA4. It is reached from the About page by clicking the author's name five times quickly. `functions/observatorio/_middleware.js` guards the whole path and answers 404 unless auth is configured.
+A private dashboard with Cloudflare AI-crawler activity, Search Console and GA4. It is not linked from any page; bookmark the address. `functions/observatorio/_middleware.js` guards the whole path and answers 404 unless auth is configured.
 
 Environment variables (Cloudflare Pages > Settings > Variables and Secrets, Production; store as secrets):
 
