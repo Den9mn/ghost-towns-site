@@ -15,8 +15,8 @@ export const BOOK = {
   year: 2000,
 };
 
-// While testing, keep every page out of search engines.
-export const NOINDEX = (import.meta.env.PUBLIC_NOINDEX ?? 'true') !== 'false';
+// Set PUBLIC_NOINDEX=true to hide the site from search engines (e.g. on a staging copy).
+export const NOINDEX = (import.meta.env.PUBLIC_NOINDEX ?? 'false') === 'true';
 
 export const t = {
   es: {

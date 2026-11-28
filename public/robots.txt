@@ -21,4 +21,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://ghost-towns-site.pages.dev/sitemap-index.xml
+Sitemap: https://ghostpueblos.com/sitemap-index.xml

@@ -2,8 +2,8 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Placeholder until the real domain is chosen.
-const SITE = process.env.SITE_URL || 'https://ghost-towns-site.pages.dev';
+// Production domain (bought 2026-11-28).
+const SITE = process.env.SITE_URL || 'https://ghostpueblos.com';
 
 export default defineConfig({
   site: SITE,

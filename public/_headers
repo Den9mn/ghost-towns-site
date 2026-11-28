@@ -1,0 +1,5 @@
+# Keep the pages.dev copy out of search results; ghostpueblos.com is the real address.
+https://ghost-towns-site.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.ghost-towns-site.pages.dev/*
+  X-Robots-Tag: noindex
