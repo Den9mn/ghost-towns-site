@@ -21,7 +21,7 @@ images:
   - { src: /img/villarijo/villarijo-1.jpg, caption: "Los tejados de Villarijo sobre el valle del Linares" }
   - { src: /img/villarijo/villarijo-2.jpg, caption: "Casa de varias plantas, con muros de piedra y adobe" }
   - { src: /img/villarijo/plano-villarijo.jpg, caption: "Situación de Villarijo (María José García Maeso)", kind: plan }
-related: [vea, penazcurna, rio-linares]
+related: [vea, armejun, penazcurna]
 ---
 
 ## El pueblo en 2000
