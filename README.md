@@ -9,3 +9,5 @@ Static Astro site for the field archive of abandoned villages in Spain (research
 - Live at https://ghostpueblos.com. Set `PUBLIC_NOINDEX=true` to hide a staging copy from search engines.
 
 Cloudflare Pages: framework preset Astro, build command `npm run build`, output directory `dist`.
+
+Deploys: every push to `main` builds on Cloudflare Pages (project `ghost-towns-site`) and goes live on ghostpueblos.com in about a minute.
