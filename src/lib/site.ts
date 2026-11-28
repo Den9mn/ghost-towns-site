@@ -2,7 +2,7 @@ export const AUTHOR = {
   name: 'Dennis D. Neiman',
   roleEs: 'Investigador de campo, fotógrafo y editor del archivo',
   roleEn: 'Field researcher, photographer and editor of the archive',
-  sameAs: [] as string[], // add Instagram, Wikidata, LinkedIn when they exist
+  sameAs: ['https://www.linkedin.com/in/dennisneiman/'] as string[], // add Instagram and Wikidata when they exist
 };
 
 export const SITE_NAME = {

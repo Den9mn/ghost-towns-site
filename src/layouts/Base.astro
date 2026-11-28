@@ -21,6 +21,7 @@ const L = t[lang];
   <title>{title} · {SITE_NAME[lang]}</title>
   <meta name="description" content={description} />
   <meta name="author" content="Dennis D. Neiman" />
+  <link rel="author" href="https://www.linkedin.com/in/dennisneiman/" />
   {NOINDEX && <meta name="robots" content="noindex, nofollow" />}
   <link rel="canonical" href={canonical} />
   <link rel="alternate" hreflang={lang} href={canonical} />
@@ -58,8 +59,8 @@ const L = t[lang];
   <main><slot /></main>
   <footer>
     {lang === 'es'
-      ? <p>Archivo de campo de pueblos abandonados de España, 1990–2000. Investigación, fotografía y edición: Dennis D. Neiman. Basado en el manuscrito inédito <i>Pueblos Abandonados: Los Tesoros Ocultos de España</i> (2000).</p>
-      : <p>Field archive of Spain's abandoned villages, 1990–2000. Research, photography and editing: Dennis D. Neiman. Based on the unpublished manuscript <i>Pueblos Abandonados: Los Tesoros Ocultos de España</i> (2000).</p>}
+      ? <p>Archivo de campo de pueblos abandonados de España, 1990–2000. Investigación, fotografía y edición: <a href="https://www.linkedin.com/in/dennisneiman/" rel="author">Dennis D. Neiman</a>. Basado en el manuscrito inédito <i>Pueblos Abandonados: Los Tesoros Ocultos de España</i> (2000).</p>
+      : <p>Field archive of Spain's abandoned villages, 1990–2000. Research, photography and editing: <a href="https://www.linkedin.com/in/dennisneiman/" rel="author">Dennis D. Neiman</a>. Based on the unpublished manuscript <i>Pueblos Abandonados: Los Tesoros Ocultos de España</i> (2000).</p>}
   </footer>
 </body>
 </html>
