@@ -1,0 +1,91 @@
+---
+import Base from './Base.astro';
+import { AUTHOR, SITE_NAME, BOOK, t } from '../lib/site';
+import type { CollectionEntry } from 'astro:content';
+interface Props { town: CollectionEntry<'towns'>; altPath?: string }
+const { town, altPath } = Astro.props;
+const d = town.data;
+const L = t[d.lang];
+const url = new URL(Astro.url.pathname, Astro.site).toString();
+const hero = d.images.find((i) => i.kind === 'photo');
+const plan = d.images.find((i) => i.kind === 'plan');
+const today = new Date().toISOString().slice(0, 10);
+const person = { '@type': 'Person', name: AUTHOR.name, jobTitle: d.lang === 'es' ? AUTHOR.roleEs : AUTHOR.roleEn, ...(AUTHOR.sameAs.length ? { sameAs: AUTHOR.sameAs } : {}) };
+const jsonld = [
+  {
+    '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.lead, inLanguage: d.lang,
+    url, author: person, editor: person, creator: person,
+    isPartOf: { '@type': 'WebSite', name: SITE_NAME[d.lang], url: new URL(`/${d.lang}/`, Astro.site).toString() },
+    isBasedOn: { '@type': 'Book', name: BOOK.title, dateCreated: String(BOOK.year) },
+    image: d.images.map((i) => ({ '@type': 'ImageObject', contentUrl: new URL(i.src, Astro.site).toString(), caption: i.caption, creator: { '@type': 'Person', name: d.photosBy } })),
+    about: {
+      '@type': 'Place', name: d.title,
+      geo: { '@type': 'GeoCoordinates', latitude: d.lat, longitude: d.lon },
+      address: { '@type': 'PostalAddress', addressLocality: d.municipality, addressRegion: d.province, addressCountry: 'ES' },
+    },
+  },
+];
+const coords = `${d.lat.toFixed(4)}° N, ${Math.abs(d.lon).toFixed(4)}° ${d.lon < 0 ? (d.lang === 'es' ? 'O' : 'W') : 'E'}`;
+const osm = `https://www.openstreetmap.org/?mlat=${d.lat}&mlon=${d.lon}#map=15/${d.lat}/${d.lon}`;
+---
+<Base lang={d.lang} title={d.title} description={d.lead} altPath={altPath} jsonld={jsonld}>
+  <style>
+    .wrap { display:flex; gap:24px; align-items:flex-start; }
+    .body { flex:1; min-width:0; }
+    .infobox { width:300px; flex:none; border:1px solid var(--line); background:var(--box); font-size:.85rem; padding:4px; }
+    .infobox caption, .infobox .ttl { font-weight:bold; font-size:1.1rem; text-align:center; padding:6px; background:var(--head); display:block; }
+    .infobox img { width:100%; display:block; }
+    .infobox .cap { text-align:center; color:var(--muted); padding:4px 6px 8px; }
+    .infobox table { width:100%; border-collapse:collapse; }
+    .infobox th { text-align:left; vertical-align:top; padding:3px 6px; width:42%; }
+    .infobox td { padding:3px 6px; }
+    .lead { font-size:1.05rem; }
+    .gallery { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:12px; }
+    .gallery figure { margin:0; border:1px solid var(--line); background:var(--box); padding:4px; }
+    .gallery img { width:100%; height:auto; display:block; }
+    .gallery figcaption { font-size:.8rem; color:var(--muted); padding:4px 2px; }
+    .cite { background:var(--box); border:1px solid var(--line); padding:10px 12px; font-size:.85rem; }
+    .note { font-size:.8rem; color:var(--muted); }
+    @media (max-width:760px) { .wrap { flex-direction:column; } .infobox { width:100%; order:-1; } .planbox { display:none; } }
+  </style>
+  <h1>{d.title}</h1>
+  <div class="sub">{d.lang === 'es' ? 'De' : 'From'} {SITE_NAME[d.lang]} · {L.text}: {d.textBy} · {L.photos}: {d.photosBy}</div>
+  <div class="wrap">
+    <div class="body">
+      <p class="lead">{d.lead}</p>
+      <slot />
+      <h2>{L.gallery}</h2>
+      <div class="gallery">
+        {d.images.map((i) => (
+          <figure>
+            <a href={i.src}><img src={i.src} alt={i.caption} loading="lazy" width="800" /></a>
+            <figcaption>{i.caption} {i.kind === 'photo' ? `© ${d.photosBy}` : ''}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <h2>{L.cite}</h2>
+      <div class="cite">
+        Neiman, Dennis D. ({d.lang === 'es' ? 'ed.' : 'ed.'}). «{d.title}». <i>{SITE_NAME[d.lang]}</i>. {d.lang === 'es' ? 'Basado en el manuscrito' : 'Based on the manuscript'} <i>{BOOK.title}</i> ({BOOK.year}), {d.bookChapter}. {url} ({d.lang === 'es' ? 'consultado' : 'accessed'} {today}).
+      </div>
+      <p class="note">{L.privacy}</p>
+    </div>
+    <aside class="infobox">
+      <span class="ttl">{d.title}</span>
+      {hero && <a href={hero.src}><img src={hero.src} alt={hero.caption} width="300" /></a>}
+      {hero && <div class="cap">{hero.caption}</div>}
+      <table>
+        <tr><th>{L.municipality}</th><td>{d.municipality}</td></tr>
+        <tr><th>{L.province}</th><td>{d.province}</td></tr>
+        <tr><th>{L.region}</th><td>{d.region}</td></tr>
+        <tr><th>{L.coords}</th><td><a href={osm}>{coords}</a></td></tr>
+        {d.abandoned && <tr><th>{L.abandoned}</th><td>{d.abandoned}</td></tr>}
+        {d.houses && <tr><th>{L.houses}</th><td>{d.houses}</td></tr>}
+        {d.access && <tr><th>{L.access}</th><td>{d.access}</td></tr>}
+        <tr><th>{L.visited}</th><td>{d.visited}</td></tr>
+        <tr><th>{L.text}</th><td>{d.textBy}</td></tr>
+        <tr><th>{L.photos}</th><td>{d.photosBy}</td></tr>
+      </table>
+      {plan && <div class="planbox"><a href={plan.src}><img src={plan.src} alt={plan.caption} width="300" /></a><div class="cap">{plan.caption}</div></div>}
+    </aside>
+  </div>
+</Base>

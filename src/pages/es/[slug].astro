@@ -1,0 +1,16 @@
+---
+import { getCollection, render } from 'astro:content';
+import Town from '../../layouts/Town.astro';
+export async function getStaticPaths() {
+  const towns = await getCollection('towns', (t) => t.data.lang === 'es');
+  const all = await getCollection('towns');
+  return towns.map((town) => ({
+    params: { slug: town.data.key },
+    props: { town, hasAlt: all.some((o) => o.data.key === town.data.key && o.data.lang !== 'es') },
+  }));
+}
+const { town, hasAlt } = Astro.props;
+const { Content } = await render(town);
+const altPath = hasAlt ? `/en/${town.data.key}/` : undefined;
+---
+<Town town={town} altPath={altPath}><Content /></Town>

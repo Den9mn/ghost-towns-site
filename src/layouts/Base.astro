@@ -1,0 +1,65 @@
+---
+import { SITE_NAME, NOINDEX, t } from '../lib/site';
+interface Props {
+  lang: 'es' | 'en';
+  title: string;
+  description: string;
+  altPath?: string; // path of the same page in the other language
+  jsonld?: object[];
+}
+const { lang, title, description, altPath, jsonld = [] } = Astro.props;
+const other = lang === 'es' ? 'en' : 'es';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const altUrl = altPath ? new URL(altPath, Astro.site) : null;
+const L = t[lang];
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title} · {SITE_NAME[lang]}</title>
+  <meta name="description" content={description} />
+  <meta name="author" content="Dennis D. Neiman" />
+  {NOINDEX && <meta name="robots" content="noindex, nofollow" />}
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang={lang} href={canonical} />
+  {altUrl && <link rel="alternate" hreflang={other} href={altUrl} />}
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_GB'} />
+  {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+  <style is:global>
+    :root { --bg:#fff; --fg:#202122; --muted:#54595d; --link:#3366cc; --line:#a2a9b1; --box:#f8f9fa; --head:#eaecf0; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#101418; --fg:#eaecf0; --muted:#a2a9b1; --link:#88a3e8; --line:#54595d; --box:#1b1f24; --head:#262b31; } }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system, "Segoe UI", Arial, sans-serif; }
+    a { color:var(--link); text-decoration:none; } a:hover { text-decoration:underline; }
+    header.top { border-bottom:1px solid var(--line); padding:10px 16px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+    header.top .brand { font-family: "Linux Libertine", Georgia, "Times New Roman", serif; font-size:1.25rem; color:var(--fg); }
+    header.top nav { display:flex; gap:14px; margin-left:auto; font-size:.9rem; }
+    main { max-width:1000px; margin:0 auto; padding:16px; }
+    h1, h2 { font-family:"Linux Libertine", Georgia, "Times New Roman", serif; font-weight:normal; border-bottom:1px solid var(--line); }
+    h1 { font-size:2rem; margin:.4em 0 .2em; } h2 { font-size:1.5rem; margin-top:1.4em; }
+    .sub { color:var(--muted); font-size:.85rem; margin-bottom:1em; }
+    footer { max-width:1000px; margin:2em auto; padding:16px; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href={`/${lang}/`}>{SITE_NAME[lang]}</a>
+    <nav>
+      <a href={`/${lang}/`}>{L.home}</a>
+      <a href={`/${lang}/${lang === 'es' ? 'acerca' : 'about'}/`}>{L.about}</a>
+      {altPath && <a href={altPath} hreflang={other} lang={other}>{L.otherLang}</a>}
+    </nav>
+  </header>
+  <main><slot /></main>
+  <footer>
+    {lang === 'es'
+      ? <p>Archivo de campo de pueblos abandonados de España, 1990–2000. Investigación, fotografía y edición: Dennis D. Neiman. Basado en el manuscrito inédito <i>Pueblos Abandonados: Los Tesoros Ocultos de España</i> (2000).</p>
+      : <p>Field archive of Spain's abandoned villages, 1990–2000. Research, photography and editing: Dennis D. Neiman. Based on the unpublished manuscript <i>Pueblos Abandonados: Los Tesoros Ocultos de España</i> (2000).</p>}
+  </footer>
+</body>
+</html>
