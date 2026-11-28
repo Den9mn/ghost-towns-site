@@ -1,6 +1,7 @@
 # All crawlers, including AI assistants, are welcome to read this archive.
 User-agent: *
 Allow: /
+Disallow: /observatorio/
 
 User-agent: GPTBot
 Allow: /
