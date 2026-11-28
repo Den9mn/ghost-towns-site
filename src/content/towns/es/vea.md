@@ -10,6 +10,9 @@ lat: 42.0658
 lon: -2.1894
 houses: "Unas 30 casas en ruinas"
 access: "Solo a pie, senda de 7 km desde el río Linares"
+abandoned: "Hacia 1970 (0 habitantes en el censo de 1970)"
+status: "Deshabitado"
+statusChecked: "comprobado en noviembre de 2026"
 visited: "Década de 1990"
 textBy: Dennis D. Neiman
 photosBy: Dennis D. Neiman
@@ -20,7 +23,7 @@ images:
   - { src: /img/vea/vea-2.jpg, caption: "Construcciones de piedra sobre la roca" }
   - { src: /img/vea/vea-3.jpg, caption: "Casa de piedra con tejado de teja" }
   - { src: /img/vea/plano-vea-penazcurna.jpg, caption: "Plano de Vea y Peñazcurna (María José García Maeso)", kind: plan }
-related: [villarijo, rio-linares, penazcurna]
+related: [villarijo, rio-linares, penazcurna, hontanillas]
 ---
 
 ## El pueblo en 2000
@@ -48,3 +51,21 @@ Tras muchas pesquisas, encontramos restos de la vida cotidiana en Vea que nos da
 - En junio de 1932 se recogieron 87 hectáreas de trigo, 26 de cebada y 14 de centeno.
 - El 3 de marzo de 1939 se multó al vecino Tomás H. L. por viajar sin salvoconducto.
 - El 7 de abril de 1959, el metro lineal de tubería de Uralita costaba 37,35 pesetas.
+
+## Historia
+
+El valle del Linares estuvo habitado mucho antes que Vea: se conocen al menos veinte asentamientos de época celtíbera en él, entre ellos los de Vea y Buimanco, y el castro de Los Casares dominó la cuenca alta del río hasta la Alta Edad Media.[^1]
+
+En la Edad Media, Vea dio nombre al **Sexmo del Río de Vea**, uno de los distritos de la Tierra de San Pedro Manrique, que agrupaba también a Peñazcurna, Villarijo, Valdemoro y Armejún.[^1] Como el resto de las Tierras Altas, vivía de la oveja merina trashumante, organizada por el Honrado Concejo de la Mesta hasta su disolución en 1836.[^2]
+
+Vea tenía 166 habitantes en 1752 y 200 en 1824. Alcanzó su máximo, 216, en 1950. En 1960 quedaban 157 y en el censo de 1970, ninguno.[^2] El pueblo se vació en una sola década. A partir de 1964–1965, el Patrimonio Forestal del Estado puso en marcha la llamada «Operación San Pedro Manrique»: compró o expropió las tierras de los vecinos para repoblarlas con pino. Entre 1960 y 1970, los valles de Yanguas y San Pedro perdieron más de la mitad de su población, que pasó de 5.466 a 2.541 habitantes.[^2] Entre 1900 y 1980, las Tierras Altas de Soria perdieron cuatro de cada cinco habitantes, y hoy tienen una densidad de unos 1,9 habitantes por kilómetro cuadrado.[^1]
+
+## Estado actual
+
+En noviembre de 2026, Vea sigue deshabitado. Figura con 0 habitantes en los censos de 1970, 2000 y 2014.[^2] Las imágenes de satélite de 2026 muestran muros sin tejado bajo una densa cubierta de chopos y matorral, sin acceso rodado. Hoy existe una ruta señalizada de ida y vuelta desde San Pedro Manrique, de unos 14 km.[^3]
+
+## Fuentes
+
+[^1]: Junta de Castilla y León, Dirección Provincial de Educación de Soria. [*Guía didáctica para visitar las Tierras Altas de Soria*](https://www.educa.jcyl.es/dpsoria/es/area-programas-educativos/guias-didacticas/guia-didactica-visitar-tierras-altas-soria.ficheros/1622704-G%C3%9AIA%20DID%C3%81CTICA%20TIERRAS%20ALTAS%20DE%20SORIA.PDF), pp. 3, 14–15 y 25.
+[^2]: Muñoz Jiménez, Julio (2016). [«Las Tierras Altas de Yanguas y San Pedro Manrique (Soria)»](https://reunido.uniovi.es/index.php/RCG/article/download/11416/10638/21353). *Ería*, 99-100, pp. 131–154. Cuadros II y IV.
+[^3]: Komoot, [«Despoblado de Vea»](https://www.komoot.com/highlight/5587609), consultado en noviembre de 2026. Imágenes de satélite: Google Maps (Airbus, Maxar), 2026.
