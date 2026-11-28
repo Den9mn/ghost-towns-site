@@ -21,7 +21,7 @@ images:
   - { src: /img/villarijo/villarijo-1.jpg, caption: "The roofs of Villarijo above the Linares valley" }
   - { src: /img/villarijo/villarijo-2.jpg, caption: "A multi-storey house of stone and adobe" }
   - { src: /img/villarijo/plano-villarijo.jpg, caption: "Location of Villarijo (María José García Maeso)", kind: plan }
-related: [vea, penazcurna, rio-linares]
+related: [vea, armejun, penazcurna]
 ---
 
 ## The village in 2000
