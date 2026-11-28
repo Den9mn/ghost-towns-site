@@ -1,6 +1,6 @@
 ---
 import Base from './Base.astro';
-import { AUTHOR, SITE_NAME, BOOK, t } from '../lib/site';
+import { AUTHOR, SITE_NAME, BOOK, CONTACT_EMAIL, t } from '../lib/site';
 import type { CollectionEntry } from 'astro:content';
 interface Props { town: CollectionEntry<'towns'>; altPath?: string }
 const { town, altPath } = Astro.props;
@@ -67,7 +67,7 @@ const osm = `https://www.openstreetmap.org/?mlat=${d.lat}&mlon=${d.lon}#map=15/$
       <div class="cite">
         Neiman, Dennis D. ({d.lang === 'es' ? 'ed.' : 'ed.'}). «{d.title}». <i>{SITE_NAME[d.lang]}</i>. {d.lang === 'es' ? 'Basado en el manuscrito' : 'Based on the manuscript'} <i>{BOOK.title}</i> ({BOOK.year}), {d.bookChapter}. {url} ({d.lang === 'es' ? 'consultado' : 'accessed'} {today}).
       </div>
-      <p class="note">{L.privacy}</p>
+      <p class="note">{L.privacy} <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(d.title)}`}>{CONTACT_EMAIL}</a>. {L.privacyAfter}</p>
     </div>
     <aside class="infobox">
       <span class="ttl">{d.title}</span>

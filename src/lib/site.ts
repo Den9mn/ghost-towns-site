@@ -10,6 +10,9 @@ export const SITE_NAME = {
   en: "Spain's Ghost Towns · 2000 Archive",
 };
 
+// Public address for corrections and name-removal requests (handled by the email worker in email-worker/).
+export const CONTACT_EMAIL = 'info@ghostpueblos.com';
+
 export const BOOK = {
   title: 'Pueblos Abandonados: Los Tesoros Ocultos de España',
   year: 2000,
@@ -24,13 +27,15 @@ export const t = {
     municipality: 'Municipio', coords: 'Coordenadas', abandoned: 'Abandonado', houses: 'Edificios', access: 'Acceso',
     visited: 'Visitado', text: 'Texto', photos: 'Fotografías', gallery: 'Galería', plan: 'Plano', map: 'Mapa',
     cite: 'Cómo citar esta página', source: 'Fuente', otherLang: 'English', seeAlso: 'Véase también',
-    privacy: '¿Aparece usted o un familiar en esta página y prefiere que se retire su nombre? Escríbanos y lo haremos.',
+    privacy: '¿Aparece usted o un familiar en esta página y prefiere que se retire su nombre, o ha visto un dato que corregir? Escríbanos a',
+    privacyAfter: 'Le confirmaremos la recepción y actualizaremos la página.',
   },
   en: {
     home: 'Main page', about: 'About the archive', towns: 'Towns', province: 'Province', region: 'Region',
     municipality: 'Municipality', coords: 'Coordinates', abandoned: 'Abandoned', houses: 'Buildings', access: 'Access',
     visited: 'Visited', text: 'Text', photos: 'Photographs', gallery: 'Gallery', plan: 'Plan', map: 'Map',
     cite: 'How to cite this page', source: 'Source', otherLang: 'Español', seeAlso: 'See also',
-    privacy: 'Are you or a relative named on this page and would prefer the name removed? Write to us and we will do it.',
+    privacy: 'Are you or a relative named on this page and would prefer the name removed, or have you spotted something to correct? Write to',
+    privacyAfter: 'We will confirm we received it and update the page.',
   },
 };
