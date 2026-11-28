@@ -52,7 +52,6 @@ After much digging, we found traces of everyday life in Vea that give an idea of
 - On 3 March 1939, villager Tomás H. L. was fined for travelling without a safe-conduct pass.
 - On 7 April 1959, a linear metre of Uralita (asbestos-cement) pipe cost 37.35 pesetas.
 
-*English translation of the Spanish original (2000).*
 
 ## History
 
