@@ -31,7 +31,7 @@ const L = t[lang];
   })(window,document,'script','dataLayer','GTM-WQM557XS');</script>
   <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{title} · {SITE_NAME[lang]}</title>
+  <title>{title === SITE_NAME[lang] ? title : `${title} · ${SITE_NAME[lang]}`}</title>
   <meta name="description" content={description} />
   <meta name="author" content="Dennis D. Neiman" />
   <link rel="author" href="https://www.linkedin.com/in/dennisneiman/" />
