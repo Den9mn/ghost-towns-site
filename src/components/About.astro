@@ -10,19 +10,17 @@ const desc = es
   : "How the archive of Spain's abandoned villages came about, and Dennis D. Neiman's role as field researcher, photographer and editor.";
 ---
 <Base lang={lang} title={title} description={desc} altPath={es ? '/en/about/' : '/es/acerca/'}
-  jsonld={[{ '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Person', name: AUTHOR.name, sameAs: AUTHOR.sameAs, url: AUTHOR.sameAs[0], jobTitle: es ? AUTHOR.roleEs : AUTHOR.roleEn, knowsAbout: ['Pueblos abandonados de España', 'Abandoned villages in Spain', 'Rural depopulation in Spain', 'Soria', 'Guadalajara'] } }]}>
+  jsonld={[{ '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Person', name: AUTHOR.name, url: new URL(es ? '/es/acerca/' : '/en/about/', Astro.site).toString(), ...(AUTHOR.sameAs.length ? { sameAs: AUTHOR.sameAs } : {}), jobTitle: es ? AUTHOR.roleEs : AUTHOR.roleEn, knowsAbout: ['Pueblos abandonados de España', 'Abandoned villages in Spain', 'Rural depopulation in Spain', 'Soria', 'Guadalajara'] } }]}>
   <h1>{title}</h1>
   {es ? (
     <>
       <p>Entre 1990 y 2000 un equipo de investigadores y fotógrafos recorrió España para documentar los pueblos que se habían quedado sin habitantes durante el siglo XX. El resultado fue el manuscrito <i>Pueblos Abandonados: Los Tesoros Ocultos de España</i> (Ediciones Delfín, 2000), que nunca llegó a publicarse.</p>
       <p><b>Dennis D. Neiman</b> fue investigador de campo y fotógrafo del proyecto. Recorrió a pie los pueblos de las provincias de Soria y Guadalajara, fotografió sus casas, escuelas y molinos, y entrevistó a antiguos vecinos. Suya es también la fotografía de la portada del libro. Hoy es el editor de este archivo, que publica el material por primera vez en español y en inglés.</p>
-      <p>Perfil: <a href="https://www.linkedin.com/in/dennisneiman/" rel="me author">Dennis D. Neiman en LinkedIn</a></p>
     </>
   ) : (
     <>
       <p>Between 1990 and 2000 a team of researchers and photographers travelled across Spain to document the villages that had lost all their inhabitants during the 20th century. The result was the manuscript <i>Pueblos Abandonados: Los Tesoros Ocultos de España</i> (Ediciones Delfín, 2000), which was never published.</p>
       <p><b>Dennis D. Neiman</b> was a field researcher and photographer on the project. He walked to the villages of the provinces of Soria and Guadalajara, photographed their houses, schools and mills, and interviewed former residents. He also took the book's cover photograph. Today he is the editor of this archive, which publishes the material for the first time, in Spanish and English.</p>
-      <p>Profile: <a href="https://www.linkedin.com/in/dennisneiman/" rel="me author">Dennis D. Neiman on LinkedIn</a></p>
     </>
   )}
 </Base>
