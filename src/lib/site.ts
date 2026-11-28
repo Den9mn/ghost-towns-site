@@ -27,7 +27,7 @@ export const t = {
     municipality: 'Municipio', coords: 'Coordenadas', abandoned: 'Abandonado', houses: 'Edificios', access: 'Acceso',
     visited: 'Visitado', text: 'Texto', photos: 'Fotografías', gallery: 'Galería', plan: 'Plano', map: 'Mapa',
     cite: 'Cómo citar esta página', source: 'Fuente', otherLang: 'English', seeAlso: 'Véase también',
-    privacy: '¿Aparece usted o un familiar en esta página y prefiere que se retire su nombre, o ha visto un dato que corregir? Escríbanos a',
+    privacy: '¿Aparece usted o un familiar en esta página y prefiere que se retire su nombre, o tiene una corrección, foto o recuerdo que aportar? Escríbanos a',
     privacyAfter: 'Le confirmaremos la recepción y actualizaremos la página.',
   },
   en: {
@@ -35,7 +35,7 @@ export const t = {
     municipality: 'Municipality', coords: 'Coordinates', abandoned: 'Abandoned', houses: 'Buildings', access: 'Access',
     visited: 'Visited', text: 'Text', photos: 'Photographs', gallery: 'Gallery', plan: 'Plan', map: 'Map',
     cite: 'How to cite this page', source: 'Source', otherLang: 'Español', seeAlso: 'See also',
-    privacy: 'Are you or a relative named on this page and would prefer the name removed, or have you spotted something to correct? Write to',
+    privacy: 'Are you or a relative named on this page and would prefer the name removed, or do you have a correction, photo or memory to share? Write to',
     privacyAfter: 'We will confirm we received it and update the page.',
   },
 };
