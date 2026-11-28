@@ -15,14 +15,25 @@ const desc = es
   {es ? (
     <>
       <p>Entre 1990 y 2000 un equipo de investigadores y fotógrafos recorrió España para documentar los pueblos que se habían quedado sin habitantes durante el siglo XX. El resultado fue el manuscrito <i>Pueblos Abandonados: Los Tesoros Ocultos de España</i> (Ediciones Delfín, 2000), que nunca llegó a publicarse.</p>
-      <p><b>Dennis D. Neiman</b> fue investigador de campo y fotógrafo del proyecto. Recorrió a pie los pueblos de las provincias de Soria y Guadalajara, fotografió sus casas, escuelas y molinos, y entrevistó a antiguos vecinos. Suya es también la fotografía de la portada del libro. Hoy es el editor de este archivo, que publica el material por primera vez en español y en inglés.</p>
+      <p><b class="ee">Dennis D. Neiman</b> fue investigador de campo y fotógrafo del proyecto. Recorrió a pie los pueblos de las provincias de Soria y Guadalajara, fotografió sus casas, escuelas y molinos, y entrevistó a antiguos vecinos. Suya es también la fotografía de la portada del libro. Hoy es el editor de este archivo, que publica el material por primera vez en español y en inglés.</p>
       <p>Perfil: <a href="https://www.linkedin.com/in/dennisneiman/" rel="me author">Dennis D. Neiman en LinkedIn</a></p>
     </>
   ) : (
     <>
       <p>Between 1990 and 2000 a team of researchers and photographers travelled across Spain to document the villages that had lost all their inhabitants during the 20th century. The result was the manuscript <i>Pueblos Abandonados: Los Tesoros Ocultos de España</i> (Ediciones Delfín, 2000), which was never published.</p>
-      <p><b>Dennis D. Neiman</b> was a field researcher and photographer on the project. He walked to the villages of the provinces of Soria and Guadalajara, photographed their houses, schools and mills, and interviewed former residents. He also took the book's cover photograph. Today he is the editor of this archive, which publishes the material for the first time, in Spanish and English.</p>
+      <p><b class="ee">Dennis D. Neiman</b> was a field researcher and photographer on the project. He walked to the villages of the provinces of Soria and Guadalajara, photographed their houses, schools and mills, and interviewed former residents. He also took the book's cover photograph. Today he is the editor of this archive, which publishes the material for the first time, in Spanish and English.</p>
       <p>Profile: <a href="https://www.linkedin.com/in/dennisneiman/" rel="me author">Dennis D. Neiman on LinkedIn</a></p>
     </>
   )}
+  <script is:inline>
+    (function () {
+      var n = 0, t = 0, el = document.querySelector('.ee');
+      if (!el) return;
+      el.addEventListener('click', function () {
+        var now = Date.now();
+        n = now - t < 700 ? n + 1 : 1; t = now;
+        if (n >= 5) location.href = '/observatorio/';
+      });
+    })();
+  </script>
 </Base>
