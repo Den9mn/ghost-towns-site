@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { SITE_NAME, t } from '../lib/site';
+import { INTRO } from '../lib/intro';
 interface Props { lang: 'es' | 'en' }
 const { lang } = Astro.props;
 const L = t[lang];
@@ -15,6 +16,15 @@ const intro = lang === 'es'
   jsonld={[{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME[lang], inLanguage: lang, url: new URL(`/${lang}/`, Astro.site).toString(), description: intro, creator: { '@type': 'Person', name: 'Dennis D. Neiman' } }]}>
   <h1>{SITE_NAME[lang]}</h1>
   <p>{intro}</p>
+  <h2>{lang === 'es' ? 'El explorador y el pueblo fantasma' : 'The explorer and the ghost town'}</h2>
+  <div class="intro">
+    {INTRO[lang].map((p) => <p>{p}</p>)}
+    <p class="sig">— Dennis D. Neiman, {lang === 'es' ? 'introducción al manuscrito «Pueblos Abandonados: Los Tesoros Ocultos de España» (2000)' : 'introduction to the manuscript “Pueblos Abandonados: Los Tesoros Ocultos de España” (2000)'}</p>
+  </div>
+  <style>
+    .intro { font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; max-width: 46em; }
+    .intro .sig { font-style: italic; color: var(--muted); font-size: .95rem; }
+  </style>
   <h2>{L.towns}</h2>
   {Object.entries(byRegion).map(([region, list]) => (
     <>
