@@ -34,7 +34,7 @@ const L = t[lang];
   <title>{title === SITE_NAME[lang] ? title : `${title} · ${SITE_NAME[lang]}`}</title>
   <meta name="description" content={description} />
   <meta name="author" content="Dennis D. Neiman" />
-  <link rel="author" href="https://www.linkedin.com/in/dennisneiman/" />
+  <link rel="author" href={`/${lang}/${lang === 'es' ? 'acerca' : 'about'}/`} />
   {NOINDEX && <meta name="robots" content="noindex, nofollow" />}
   <link rel="canonical" href={canonical} />
   <link rel="alternate" hreflang={lang} href={canonical} />
@@ -87,8 +87,8 @@ const L = t[lang];
   </script>
   <footer>
     {lang === 'es'
-      ? <p>Archivo de campo de pueblos abandonados de España, 1990–2000. Investigación, fotografía y edición: <a href="https://www.linkedin.com/in/dennisneiman/" rel="author">Dennis D. Neiman</a>. Basado en el manuscrito inédito <i>Pueblos Abandonados: Los Tesoros Ocultos de España</i> (2000). Contacto: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
-      : <p>Field archive of Spain's abandoned villages, 1990–2000. Research, photography and editing: <a href="https://www.linkedin.com/in/dennisneiman/" rel="author">Dennis D. Neiman</a>. Based on the unpublished manuscript <i>Pueblos Abandonados: Los Tesoros Ocultos de España</i> (2000). Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>}
+      ? <p>Archivo de campo de pueblos abandonados de España, 1990–2000. Investigación, fotografía y edición: <a href={`/${lang}/${lang === 'es' ? 'acerca' : 'about'}/`} rel="author">Dennis D. Neiman</a>. Basado en el manuscrito inédito <i>Pueblos Abandonados: Los Tesoros Ocultos de España</i> (2000). Contacto: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+      : <p>Field archive of Spain's abandoned villages, 1990–2000. Research, photography and editing: <a href={`/${lang}/${lang === 'es' ? 'acerca' : 'about'}/`} rel="author">Dennis D. Neiman</a>. Based on the unpublished manuscript <i>Pueblos Abandonados: Los Tesoros Ocultos de España</i> (2000). Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>}
   </footer>
 </body>
 </html>
