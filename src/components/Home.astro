@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-import { SITE_NAME, t } from '../lib/site';
+import { SITE_NAME, t, showDrafts } from '../lib/site';
 import { INTRO } from '../lib/intro';
 interface Props { lang: 'es' | 'en' }
 const { lang } = Astro.props;
 const L = t[lang];
 const towns = (await getCollection('towns', (x) => x.data.lang === lang)).sort((a, b) => a.data.title.localeCompare(b.data.title, 'es'));
+const articles = await getCollection('articles', (a) => a.data.lang === lang && (showDrafts || !a.data.draft));
 const byRegion = Object.groupBy ? Object.groupBy(towns, (x) => x.data.region) : towns.reduce((acc, x) => ((acc[x.data.region] ??= []).push(x), acc), {} as Record<string, typeof towns>);
 const intro = lang === 'es'
   ? 'Archivo de campo de más de cien pueblos abandonados de España, documentados en la década de 1990 con fotografías, planos y testimonios de antiguos vecinos. Investigación, fotografía y edición de Dennis D. Neiman, a partir del manuscrito inédito «Pueblos Abandonados: Los Tesoros Ocultos de España» (2000).'
@@ -25,6 +26,10 @@ const intro = lang === 'es'
     .intro { font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; max-width: 46em; }
     .intro .sig { font-style: italic; color: var(--muted); font-size: .95rem; }
   </style>
+  {articles.length > 0 && <>
+    <h2>{L.articles}</h2>
+    <ul>{articles.map((a) => <li><a href={`/${lang}/${L.articlesPath}/${a.data.slug}/`}>{a.data.title}</a> ({a.data.period})</li>)}</ul>
+  </>}
   <h2>{L.towns}</h2>
   {Object.entries(byRegion).map(([region, list]) => (
     <>
