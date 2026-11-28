@@ -1,0 +1,70 @@
+---
+import Base from './Base.astro';
+import { AUTHOR, SITE_NAME, BOOK, CONTACT_EMAIL, t } from '../lib/site';
+import { getCollection, type CollectionEntry } from 'astro:content';
+interface Props { article: CollectionEntry<'articles'>; altPath?: string }
+const { article, altPath } = Astro.props;
+const d = article.data;
+const L = t[d.lang];
+const url = new URL(Astro.url.pathname, Astro.site).toString();
+const towns = (await getCollection('towns', (x) => x.data.lang === d.lang && d.towns.includes(x.data.key)))
+  .sort((a, b) => a.data.title.localeCompare(b.data.title, 'es'));
+const iso = (x: Date) => x.toISOString().slice(0, 10);
+const fmt = (x: Date) => x.toLocaleDateString(d.lang === 'es' ? 'es-ES' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const person = { '@type': 'Person', name: AUTHOR.name, jobTitle: d.lang === 'es' ? AUTHOR.roleEs : AUTHOR.roleEn, url: new URL(`/${d.lang}/${d.lang === 'es' ? 'acerca' : 'about'}/`, Astro.site).toString(), ...(AUTHOR.sameAs.length ? { sameAs: AUTHOR.sameAs } : {}) };
+const jsonld = [{
+  '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.lead, inLanguage: d.lang, url,
+  mainEntityOfPage: url, datePublished: iso(d.published), dateModified: iso(d.updated ?? d.published),
+  author: person, publisher: person, keywords: d.keywords.join(', '), temporalCoverage: d.period.replace('–', '/'),
+  isPartOf: { '@type': 'WebSite', name: SITE_NAME[d.lang], url: new URL(`/${d.lang}/`, Astro.site).toString() },
+  about: { '@type': 'Place', name: d.lang === 'es' ? 'España rural' : 'Rural Spain', address: { '@type': 'PostalAddress', addressCountry: 'ES' } },
+  mentions: towns.map((x) => ({ '@type': 'Place', name: x.data.title, url: new URL(`/${d.lang}/${x.data.key}/`, Astro.site).toString(),
+    geo: { '@type': 'GeoCoordinates', latitude: x.data.lat, longitude: x.data.lon } })),
+  citation: d.sources.map((s) => (s.url ? { '@type': 'CreativeWork', name: s.text, url: s.url } : s.text)),
+}];
+---
+<Base lang={d.lang} title={d.title} description={d.lead} altPath={altPath} jsonld={jsonld}>
+  <style>
+    .wrap { display:flex; gap:24px; align-items:flex-start; }
+    .body { flex:1; min-width:0; }
+    .infobox { width:280px; flex:none; border:1px solid var(--line); background:var(--box); font-size:.85rem; padding:4px; }
+    .infobox .ttl { font-weight:bold; text-align:center; padding:6px; background:var(--head); display:block; }
+    .infobox th { text-align:left; vertical-align:top; padding:3px 6px; width:40%; }
+    .infobox td { padding:3px 6px; }
+    .lead { font-size:1.05rem; }
+    .body :global(table) { border-collapse:collapse; margin:1em 0; font-size:.9rem; }
+    .body :global(th), .body :global(td) { border:1px solid var(--line); padding:4px 8px; }
+    .body :global(th) { background:var(--head); }
+    .refs { font-size:.85rem; }
+    .cite { background:var(--box); border:1px solid var(--line); padding:10px 12px; font-size:.85rem; }
+    .note { font-size:.8rem; color:var(--muted); }
+    .draft { background:#fff3cd; color:#664d03; border:1px solid #ffecb5; padding:6px 10px; }
+    @media (max-width:760px) { .wrap { flex-direction:column; } .infobox { width:100%; order:-1; } }
+  </style>
+  {d.draft && <p class="draft">DRAFT · not published</p>}
+  <h1>{d.title}</h1>
+  <div class="sub">{L.articles} · {L.by} <a href={`/${d.lang}/${d.lang === 'es' ? 'acerca' : 'about'}/`} rel="author">{AUTHOR.name}</a> · {L.publishedOn} <time datetime={iso(d.published)}>{fmt(d.published)}</time>{d.updated && <> · {L.updatedOn} <time datetime={iso(d.updated)}>{fmt(d.updated)}</time></>}</div>
+  <div class="wrap">
+    <div class="body">
+      <p class="lead">{d.lead}</p>
+      <slot />
+      {towns.length > 0 && <>
+        <h2>{L.affected}</h2>
+        <ul>{towns.map((x) => <li><a href={`/${d.lang}/${x.data.key}/`}>{x.data.title}</a> ({x.data.municipality}, {x.data.province})</li>)}</ul>
+      </>}
+      <h2>{L.sources}</h2>
+      <ol class="refs">{d.sources.map((s) => <li>{s.text}{s.url && <> <a href={s.url} rel="nofollow noopener">{s.url.replace(/^https?:\/\//, '').slice(0, 60)}</a></>}</li>)}</ol>
+      <h2>{L.cite}</h2>
+      <div class="cite">Neiman, Dennis D. ({d.published.getUTCFullYear()}). «{d.title}». <i>{SITE_NAME[d.lang]}</i>. {url}</div>
+      <p class="note">{d.lang === 'es' ? '¿Tiene una corrección, un documento o un recuerdo sobre este tema? Escríbanos a' : 'Do you have a correction, a document or a memory about this subject? Write to'} <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(d.title)}`}>{CONTACT_EMAIL}</a>.</p>
+    </div>
+    <aside class="infobox">
+      <span class="ttl">{d.title}</span>
+      <table>
+        <tr><th>{L.period}</th><td>{d.period}</td></tr>
+        <tr><th>{L.towns}</th><td>{towns.length}</td></tr>
+        <tr><th>{L.by}</th><td>{AUTHOR.name}</td></tr>
+      </table>
+    </aside>
+  </div>
+</Base>

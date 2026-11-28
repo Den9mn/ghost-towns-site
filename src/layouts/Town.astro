@@ -1,7 +1,8 @@
 ---
 import Base from './Base.astro';
 import { AUTHOR, SITE_NAME, BOOK, CONTACT_EMAIL, t } from '../lib/site';
-import type { CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { showDrafts } from '../lib/site';
 interface Props { town: CollectionEntry<'towns'>; altPath?: string }
 const { town, altPath } = Astro.props;
 const d = town.data;
@@ -10,6 +11,9 @@ const url = new URL(Astro.url.pathname, Astro.site).toString();
 const hero = d.images.find((i) => i.kind === 'photo');
 const plan = d.images.find((i) => i.kind === 'plan');
 const today = new Date().toISOString().slice(0, 10);
+const context = await getCollection('articles', (a) => a.data.lang === d.lang && a.data.towns.includes(d.key) && (showDrafts || !a.data.draft));
+const sameLang = await getCollection('towns', (x) => x.data.lang === d.lang);
+const related = d.related.map((k) => sameLang.find((x) => x.data.key === k)).filter(Boolean) as CollectionEntry<'towns'>[];
 const person = { '@type': 'Person', name: AUTHOR.name, jobTitle: d.lang === 'es' ? AUTHOR.roleEs : AUTHOR.roleEn, ...(AUTHOR.sameAs.length ? { sameAs: AUTHOR.sameAs } : {}) };
 const jsonld = [
   {
@@ -17,6 +21,7 @@ const jsonld = [
     url, author: person, editor: person, creator: person,
     isPartOf: { '@type': 'WebSite', name: SITE_NAME[d.lang], url: new URL(`/${d.lang}/`, Astro.site).toString() },
     isBasedOn: { '@type': 'Book', name: BOOK.title, dateCreated: String(BOOK.year) },
+    ...(context.length ? { citation: context.map((a) => new URL(`/${d.lang}/${t[d.lang].articlesPath}/${a.data.slug}/`, Astro.site).toString()) } : {}),
     image: d.images.map((i) => ({ '@type': 'ImageObject', contentUrl: new URL(i.src, Astro.site).toString(), caption: i.caption, creator: { '@type': 'Person', name: d.photosBy } })),
     about: {
       '@type': 'Place', name: d.title,
@@ -54,6 +59,10 @@ const osm = `https://www.openstreetmap.org/?mlat=${d.lat}&mlon=${d.lon}#map=15/$
     <div class="body">
       <p class="lead">{d.lead}</p>
       <slot />
+      {context.length > 0 && <>
+        <h2>{L.context}</h2>
+        <ul>{context.map((a) => <li><a href={`/${d.lang}/${L.articlesPath}/${a.data.slug}/`}>{a.data.title}</a> ({a.data.period})</li>)}</ul>
+      </>}
       <h2>{L.gallery}</h2>
       <div class="gallery">
         {d.images.map((i) => (
@@ -63,6 +72,10 @@ const osm = `https://www.openstreetmap.org/?mlat=${d.lat}&mlon=${d.lon}#map=15/$
           </figure>
         ))}
       </div>
+      {related.length > 0 && (<>
+        <h2>{L.seeAlso}</h2>
+        <ul>{related.map((r) => <li><a href={`/${d.lang}/${r.data.key}/`}>{r.data.title}</a></li>)}</ul>
+      </>)}
       <h2>{L.cite}</h2>
       <div class="cite">
         Neiman, Dennis D. ({d.lang === 'es' ? 'ed.' : 'ed.'}). «{d.title}». <i>{SITE_NAME[d.lang]}</i>. {d.lang === 'es' ? 'Basado en el manuscrito' : 'Based on the manuscript'} <i>{BOOK.title}</i> ({BOOK.year}), {d.bookChapter}. {url} ({d.lang === 'es' ? 'consultado' : 'accessed'} {today}).
@@ -79,6 +92,7 @@ const osm = `https://www.openstreetmap.org/?mlat=${d.lat}&mlon=${d.lon}#map=15/$
         <tr><th>{L.region}</th><td>{d.region}</td></tr>
         <tr><th>{L.coords}</th><td><a href={osm}>{coords}</a></td></tr>
         {d.abandoned && <tr><th>{L.abandoned}</th><td>{d.abandoned}</td></tr>}
+        {d.status && <tr><th>{L.status}</th><td>{d.status}{d.statusChecked && <span class="note"> ({d.statusChecked})</span>}</td></tr>}
         {d.houses && <tr><th>{L.houses}</th><td>{d.houses}</td></tr>}
         {d.access && <tr><th>{L.access}</th><td>{d.access}</td></tr>}
         <tr><th>{L.visited}</th><td>{d.visited}</td></tr>
