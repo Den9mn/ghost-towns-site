@@ -10,6 +10,9 @@ lat: 42.0658
 lon: -2.1894
 houses: "About 30 ruined houses"
 access: "On foot only, 7 km path along the Linares river"
+abandoned: "Around 1970 (no residents in the 1970 census)"
+status: "Uninhabited"
+statusChecked: "checked November 2026"
 visited: "1990s"
 textBy: Dennis D. Neiman
 photosBy: Dennis D. Neiman
@@ -20,7 +23,7 @@ images:
   - { src: /img/vea/vea-2.jpg, caption: "Stone buildings set on bare rock" }
   - { src: /img/vea/vea-3.jpg, caption: "Stone house with a clay-tile roof" }
   - { src: /img/vea/plano-vea-penazcurna.jpg, caption: "Plan of Vea and Peñazcurna (María José García Maeso)", kind: plan }
-related: [villarijo, rio-linares, penazcurna]
+related: [villarijo, rio-linares, penazcurna, hontanillas]
 ---
 
 ## The village in 2000
@@ -50,3 +53,21 @@ After much digging, we found traces of everyday life in Vea that give an idea of
 - On 7 April 1959, a linear metre of Uralita (asbestos-cement) pipe cost 37.35 pesetas.
 
 *English translation of the Spanish original (2000).*
+
+## History
+
+The Linares valley was settled long before Vea existed. At least twenty Celtiberian sites are known in the valley, including ones at Vea and Buimanco, and the hillfort of Los Casares controlled the upper river until the early Middle Ages.[^1]
+
+In the Middle Ages Vea gave its name to the **Sexmo del Río de Vea**, one of the districts of the Tierra de San Pedro Manrique, which also took in Peñazcurna, Villarijo, Valdemoro and Armejún.[^1] Like the rest of the Tierras Altas, it lived from transhumant merino sheep, organised by the Mesta, the shepherds' guild, until it was dissolved in 1836.[^2]
+
+Vea had 166 inhabitants in 1752 and 200 in 1824. It peaked at 216 in 1950. By 1960 there were 157, and in the 1970 census there were none.[^2] The village emptied in a single decade. From 1964–65, the state forestry agency (Patrimonio Forestal del Estado) ran what became known as the "San Pedro Manrique Operation", buying or expropriating villagers' land to plant pine. Between 1960 and 1970 the valleys of Yanguas and San Pedro lost more than half their people, falling from 5,466 to 2,541.[^2] Between 1900 and 1980 the Tierras Altas of Soria lost four in every five inhabitants, and today they have about 1.9 people per square kilometre.[^1]
+
+## Current status
+
+As of November 2026, Vea is still uninhabited. It has recorded no residents in the 1970, 2000 and 2014 censuses.[^2] Satellite images from 2026 show roofless walls under dense poplar and scrub, with no road access. A waymarked round trip of about 14 km now runs from San Pedro Manrique.[^3]
+
+## Sources
+
+[^1]: Junta de Castilla y León, Soria Education Office. [*Guía didáctica para visitar las Tierras Altas de Soria*](https://www.educa.jcyl.es/dpsoria/es/area-programas-educativos/guias-didacticas/guia-didactica-visitar-tierras-altas-soria.ficheros/1622704-G%C3%9AIA%20DID%C3%81CTICA%20TIERRAS%20ALTAS%20DE%20SORIA.PDF), pp. 3, 14–15 and 25 (in Spanish).
+[^2]: Muñoz Jiménez, Julio (2016). ["Las Tierras Altas de Yanguas y San Pedro Manrique (Soria)"](https://reunido.uniovi.es/index.php/RCG/article/download/11416/10638/21353). *Ería*, 99-100, pp. 131–154. Tables II and IV (in Spanish).
+[^3]: Komoot, ["Abandoned Village of Vea"](https://www.komoot.com/highlight/5587609), accessed November 2026. Satellite imagery: Google Maps (Airbus, Maxar), 2026.

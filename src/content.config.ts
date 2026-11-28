@@ -14,6 +14,8 @@ const towns = defineCollection({
     lat: z.number(),
     lon: z.number(),
     abandoned: z.string().optional(),
+    status: z.string().optional(),
+    statusChecked: z.string().optional(),
     houses: z.string().optional(),
     access: z.string().optional(),
     visited: z.string(),
