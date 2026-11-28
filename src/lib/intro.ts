@@ -1,7 +1,7 @@
 // Introduction to the 2000 manuscript, written by Dennis D. Neiman (Spanish original; English translation).
 export const INTRO = {
   "es": [
-    "Un pueblo abandonado es, en muchos sentidos, un tesoro: su misma ubicación, las historias de la gente que vivía en él, su forma de ver la vida, sus utensilios, el pasado de España. Cada uno guarda sus secretos, y hemos conseguido revelar algunos.",
+    "Aquí, a finales del siglo XX, un pueblo abandonado es, en muchos sentidos, un tesoro: su misma ubicación, las historias de la gente que vivía en él, su forma de ver la vida, sus utensilios, el pasado de España. Cada uno guarda sus secretos, y hemos conseguido revelar algunos.",
     "Peñazcurna, por ejemplo, en la provincia de Soria, a primera vista parece un pueblo que tenía que ser de gente humilde, donde la rutina debió ser la tónica dominante. Es un lugar donde no se suele parar si se va en coche buscando un lugar interesante. Y sin embargo, sus habitantes lo llenaron de tesoros.",
     "Allí se encuentra un sinfín de objetos de uso diario cuya belleza sorprende. Fueron fotografiados tal cual se encontraban, sin mover nada de su sitio. Sus habitantes elevaron lo cotidiano a la categoría de arte. Únicamente una intrincada maraña de zarzas rodeando al pueblo ha permitido su conservación.",
     "El principal objeto de este libro es mostrar aquellos tesoros ocultos a la vista, que sólo esperan ser descubiertos por alguien que sepa buscarlos. Tesoros como la vida cotidiana de localidades que se termina olvidándolas, experiencias humanas, oficios antiguos... En suma, la aventura humana, el mayor de todos los tesoros.",
@@ -17,7 +17,7 @@ export const INTRO = {
     "Explorando un pueblo abandonado, se encuentra un océano por descubrir cuyos límites no se divisan. Y probablemente éste sea el mayor tesoro de todos: la aventura humana. La historia de la humanidad está escrita con letra pequeña."
   ],
   "en": [
-    "An abandoned village is, in many ways, a treasure: its very location, the stories of the people who lived there, their way of seeing life, their tools, Spain's past. Each one keeps its secrets, and we have managed to uncover some of them.",
+    "Here at the end of the 20th century, an abandoned village is, in many ways, a treasure: its very location, the stories of the people who lived there, their way of seeing life, their tools, Spain's past. Each one keeps its secrets, and we have managed to uncover some of them.",
     "Peñazcurna, in the province of Soria, looks at first sight like a village of humble people, where routine must have ruled. It is not the kind of place you stop at when driving in search of something interesting. And yet its inhabitants filled it with treasures.",
     "There you find countless everyday objects of surprising beauty. They were photographed exactly as they were found, without moving anything. Its inhabitants raised the everyday to the level of art. Only a tangled thicket of brambles surrounding the village has kept it preserved.",
     "The main purpose of this book is to show those hidden treasures, waiting to be discovered by someone who knows how to look. Treasures such as the daily life of places that end up forgotten, human experiences, old trades... In short, the human adventure, the greatest treasure of all.",
@@ -33,3 +33,16 @@ export const INTRO = {
     "Exploring an abandoned village, you find an ocean to discover whose limits cannot be seen. And that is probably the greatest treasure of all: the human adventure. The history of humanity is written in small print."
   ]
 } as const;
+
+// Photos placed in the introduction: shown after the paragraph with this index.
+export const INTRO_PHOTOS: { after: number; items: { src: string; es: string; en: string }[] }[] = [
+  { after: 1, items: [
+    { src: '/img/home/penazcurna.jpg', es: 'Peñazcurna (Soria), entre pinares de repoblación', en: 'Peñazcurna (Soria), among planted pine forests' },
+  ] },
+  { after: 2, items: [
+    { src: '/img/home/penazcurna-aperos.jpg', es: 'Aperos de madera en Peñazcurna, tal como se encontraron', en: 'Wooden farm tools in Peñazcurna, as they were found' },
+    { src: '/img/home/penazcurna-interior.jpg', es: 'Interior de una casa de Peñazcurna', en: 'Inside a house in Peñazcurna' },
+    { src: '/img/home/trillo.jpg', es: 'Trillo de madera con dientes de piedra para separar el grano', en: 'Wooden threshing sledge with stone teeth for separating grain' },
+    { src: '/img/home/herramientas.jpg', es: 'Herramientas y piezas de madera abandonadas en un taller', en: 'Wooden tools and parts left in a workshop' },
+  ] },
+];
