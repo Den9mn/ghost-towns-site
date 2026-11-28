@@ -39,6 +39,7 @@ const L = t[lang];
   <link rel="canonical" href={canonical} />
   <link rel="alternate" hreflang={lang} href={canonical} />
   {altUrl && <link rel="alternate" hreflang={other} href={altUrl} />}
+  {(Astro.url.pathname === '/es/' || Astro.url.pathname === '/en/') && <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />}
   <link rel="sitemap" href="/sitemap-index.xml" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
@@ -72,10 +73,18 @@ const L = t[lang];
       <a href={`/${lang}/`}>{L.home}</a>
       <a href={`/${lang}/${L.articlesPath}/`}>{L.articles}</a>
       <a href={`/${lang}/${lang === 'es' ? 'acerca' : 'about'}/`}>{L.about}</a>
-      {altPath && <a href={altPath} hreflang={other} lang={other}>{L.otherLang}</a>}
+      {altPath && <a href={altPath} hreflang={other} lang={other} data-lang={other} class="lang-switch">{L.otherLang}</a>}
     </nav>
   </header>
   <main><slot /></main>
+  <script is:inline>
+    // Remember a language the reader picks, so ghostpueblos.com/ opens in it next time.
+    document.querySelectorAll('.lang-switch').forEach(function (a) {
+      a.addEventListener('click', function () {
+        document.cookie = 'lang=' + a.dataset.lang + '; path=/; max-age=31536000; SameSite=Lax; Secure';
+      });
+    });
+  </script>
   <footer>
     {lang === 'es'
       ? <p>Archivo de campo de pueblos abandonados de España, 1990–2000. Investigación, fotografía y edición: <a href="https://www.linkedin.com/in/dennisneiman/" rel="author">Dennis D. Neiman</a>. Basado en el manuscrito inédito <i>Pueblos Abandonados: Los Tesoros Ocultos de España</i> (2000). Contacto: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
