@@ -141,7 +141,7 @@
     fetch('/observatorio/api/status', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (s) {
       var item = function (on, label) { return '<span class="' + (on ? 'on' : 'off') + '">' + esc(label) + '</span>'; };
       document.getElementById('status').innerHTML =
-        item(s.auth !== 'none', 'Protected by ' + s.auth) + item(s.cloudflare, 'Cloudflare') +
+        (s.auth === 'open' ? '<span class="on">Unlisted (no login)</span>' : item(true, 'Protected by ' + s.auth)) + item(s.cloudflare, 'Cloudflare') +
         item(s.google, 'Google service account' + (s.serviceAccount ? ' (' + s.serviceAccount + ')' : '')) +
         item(s.ga4, 'GA4 property') + item(s.google, 'Search Console: ' + s.gscSite);
     }).catch(function () { document.getElementById('status').textContent = 'Could not read status.'; });

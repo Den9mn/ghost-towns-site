@@ -1,7 +1,9 @@
-// Guards everything under /observatorio/ (the private stats page and its data endpoints).
-// Fails closed: with no auth configured the whole path answers 404.
+// Wraps everything under /observatorio/ (the unlisted stats page and its data endpoints).
+// The page is open by default (Den's choice, 2026-11-28): unlinked, noindex and disallowed in robots.txt.
+// API keys stay in Pages environment variables and are only used here, server-side.
+// To lock it later, set either option below and the whole path then requires it.
 //
-// Option A (recommended): Cloudflare Access in front of ghostpueblos.com/observatorio.
+// Option A: Cloudflare Access in front of ghostpueblos.com/observatorio.
 //   Env vars: ACCESS_TEAM_DOMAIN (e.g. https://ghostpueblos.cloudflareaccess.com),
 //             ACCESS_AUD (the application's "Application Audience (AUD) Tag"),
 //             ALLOWED_EMAILS (comma separated).
@@ -18,6 +20,7 @@ const PRIVATE_HEADERS = {
 };
 
 const notFound = () => new Response('Not found', { status: 404, headers: PRIVATE_HEADERS });
+const PROTECTED = (env) => Boolean((env.ACCESS_TEAM_DOMAIN && env.ACCESS_AUD) || env.DASHBOARD_PASSWORD);
 
 function safeEqual(a, b) {
   const x = new TextEncoder().encode(a);
@@ -48,7 +51,7 @@ async function authorised(request, env) {
 }
 
 export async function onRequest(context) {
-  const ok = await authorised(context.request, context.env).catch(() => false);
+  const ok = PROTECTED(context.env) ? await authorised(context.request, context.env).catch(() => false) : true;
   if (ok === 'challenge') {
     return new Response('Authentication required', {
       status: 401,

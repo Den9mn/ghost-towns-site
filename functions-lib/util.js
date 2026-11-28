@@ -11,9 +11,13 @@ export const isoDate = (d) => d.toISOString().slice(0, 10);
 export async function cached(request, name, days, fresh, build) {
   const cache = caches.default;
   const key = new Request(`https://observatorio.cache/${name}?days=${days}`);
-  if (!fresh) {
-    const hit = await cache.match(key);
-    if (hit) return new Response(hit.body, { headers: { 'Content-Type': 'application/json', 'X-Cache': 'HIT' } });
+  const hit = await cache.match(key);
+  if (hit) {
+    // Refresh may skip the cache at most every 2 minutes, so the open page can't be used to burn API quota.
+    const text = await hit.text();
+    let age = Infinity;
+    try { age = Date.now() - Date.parse(JSON.parse(text).fetchedAt); } catch { /* keep Infinity */ }
+    if (!fresh || age < 120_000) return new Response(text, { headers: { 'Content-Type': 'application/json', 'X-Cache': 'HIT' } });
   }
   let payload;
   try {
