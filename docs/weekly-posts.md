@@ -27,15 +27,50 @@ Facts about real towns, people, dates and events must come from Dennis's first-h
 3. On Tuesday, set `draft: false`, merge to `main`; the site deploys automatically.
 4. Share the English link on LinkedIn.
 
-## Queue (first eight weeks)
+## How each town post is made
 
-| Week of | Kind | Topic | Material needed |
-|---|---|---|---|
-| 15 Dec 2026 | Town | Peñazcurna (Soria) | Dennis's field text and photos |
-| 22 Dec 2026 | Theme | The schools that closed (concentración escolar) | Published sources |
-| 29 Dec 2026 | Town | The Río Linares villages (Soria) | Dennis's field text and photos |
-| 5 Jan 2027 | Essay | Walking to Vea: notes from the 1990s | Dennis's memories |
-| 12 Jan 2027 | Town | Sierra Gorda (Guadalajara) | Dennis's field text and photos |
-| 19 Jan 2027 | Theme | Reservoirs and drowned villages | Published sources |
-| 26 Jan 2027 | Town | Armejún (Soria), partly lived in again since 2013 | Published sources |
-| 2 Feb 2027 | Theme | The 1959 Stabilisation Plan and the rural exodus | Published sources |
+1. **Seed.** Start from the town's entry in Dennis's 1990s material: where it is, how it was reached, what stood, why it emptied.
+2. **Update.** Research what has happened since: census figures (INE), news, regional government and heritage sites, satellite imagery. Fill the "Current status" section with dated, cited facts.
+3. **Write** the Spanish and English versions with footnotes.
+
+Towns from Dennis's own field work (Soria and Guadalajara) can use his text and photos. For towns covered by other contributors, the old material is only a list of places: the page is written fresh from public sources, uses no one else's text or photos, and does not say Dennis visited.
+
+## Order
+
+One town most weeks, with a theme article or essay about every fourth week. At one post a week the 85 towns take about two years; two a week takes about a year.
+
+**First: Dennis's own towns** (Soria, Guadalajara). Live: Vea, Villarijo, Hontanillas, Salinas de Olmeda, Sotillos y Rebollosa. Next: Peñazcurna, the Río Linares villages, Sierra Gorda (Fraguas and neighbours).
+
+**Then the rest, region by region:**
+
+- Castilla y León: Rioferreiros, Ferradillo, Labor de Rey, La Balouta, Santibáñez de Montes, Matandrino y Villar, Aldearraso y Aldealafuente, Fuentes, Honquilana, Villacreces, Carrioncillo, Argusino, Cabaloria, Cabezuelo, San Martín de Mancobo y Ael, Quintana del Rojo y Mundóval, Perros y Torres de Arriba, Valsurbio
+- Castilla-La Mancha: San Quintín, Minas de Diógenes, Sotuélamos, Oreja, Moya, Rentos de Orchova
+- Aragón: Mediano, Santa María de Buil, Escartín, Burgase, Yeba y Ceresuela, Muro de Roda, Arasanz, El Cañigral, Belchite, Rodén
+- Cataluña: Vila-Rubla, Lletó, Solanell, Senyús, La Mussara, Gallicant, Pinyeres, Peguera, Molinàs
+- Andalucía: Las Albcubillas Bajas, Cortijada de Hueli (Sorbas), San Torcuato, Los Avileses, Espiel, Sancti-Petri, San Miguel
+- Galicia: Paradiñas, A Peneda, La Barca, Isla de Sálvora, Ortigueira, Milleiro de Arriba y de Abajo, Outeiro
+- La Rioja: Altuzarra, Garranzo, La Santa
+- Asturias: Biamón, Brañaivente, Santo Adriano del Monte
+- Canarias: La Albarrada, Guinea
+- Cantabria: Candenosa–Moroso, Villanueva de las Rozas
+- Comunidad de Madrid: Bellidas, Campoalbillo
+- Comunidad Valenciana: Bibioj, Domeño
+- Navarra: Osa y Gurpegui, Valle de la Vizcaya
+- País Vasco: Ribera de Valderejo, Beiti
+- Extremadura: Granadilla
+- Murcia: Minas de Mazarrón
+
+Theme articles queued: schools that closed, reservoirs and drowned villages, the 1959 Stabilisation Plan and the rural exodus, no doctor/priest/shop, roads and electricity, the end of transhumance, repopulation today.
+
+## First weeks
+
+| Week of | Post |
+|---|---|
+| 15 Dec 2026 | Peñazcurna (Soria) |
+| 22 Dec 2026 | Río Linares villages (Soria) |
+| 29 Dec 2026 | Sierra Gorda and Fraguas (Guadalajara) |
+| 5 Jan 2027 | Theme: the schools that closed |
+| 12 Jan 2027 | Belchite (Zaragoza) |
+| 19 Jan 2027 | Granadilla (Cáceres) |
+| 26 Jan 2027 | Mediano (Huesca) |
+| 2 Feb 2027 | Theme: reservoirs and drowned villages |
