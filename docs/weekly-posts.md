@@ -37,5 +37,5 @@ Facts about real towns, people, dates and events must come from Dennis's first-h
 | 5 Jan 2027 | Essay | Walking to Vea: notes from the 1990s | Dennis's memories |
 | 12 Jan 2027 | Town | Sierra Gorda (Guadalajara) | Dennis's field text and photos |
 | 19 Jan 2027 | Theme | Reservoirs and drowned villages | Published sources |
-| 26 Jan 2027 | Town | Río Linares valley: the road that never came | Dennis's field text |
+| 26 Jan 2027 | Town | Armejún (Soria), partly lived in again since 2013 | Published sources |
 | 2 Feb 2027 | Theme | The 1959 Stabilisation Plan and the rural exodus | Published sources |
