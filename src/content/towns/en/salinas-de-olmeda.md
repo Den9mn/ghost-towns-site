@@ -16,7 +16,6 @@ access: "By road from Sigüenza (GU-118) and La Olmeda de Jadraque"
 visited: "1990s"
 textBy: Dennis D. Neiman
 photosBy: Dennis D. Neiman
-bookChapter: "chapter “Salinas de Olmeda”, Castilla-La Mancha"
 images:
   - { src: /img/salinas-de-olmeda/salinas-1.jpg, caption: "The evaporation pans, still holding water, reflect the sky" }
   - { src: /img/salinas-de-olmeda/salinas-2.jpg, caption: "The offices, church and warehouses of the salt works" }
@@ -44,7 +43,7 @@ The salt works around Sigüenza and Atienza have been worked since at least the 
 
 ## Current status
 
-The works no longer produce salt, but the regional government of Castilla-La Mancha promotes them as a place to visit. According to its tourism website, **only one of the warehouses** the book described as intact in 2000 **is still standing**, and three of the five water wheels are in good condition.[^2] Satellite images from 2026 still show many pans holding water. The nearby Salinas de Imón have been a protected heritage site (Bien de Interés Cultural) since 1992. The salt works of the district are part of the "Sweet and Salty Landscape of Sigüenza and Atienza" bid for UNESCO World Heritage status.[^1]
+The works no longer produce salt, but the regional government of Castilla-La Mancha promotes them as a place to visit. According to its tourism website, **only one of the warehouses** this archive described as intact in 2000 **is still standing**, and three of the five water wheels are in good condition.[^2] Satellite images from 2026 still show many pans holding water. The nearby Salinas de Imón have been a protected heritage site (Bien de Interés Cultural) since 1992. The salt works of the district are part of the "Sweet and Salty Landscape of Sigüenza and Atienza" bid for UNESCO World Heritage status.[^1]
 
 ## Sources
 

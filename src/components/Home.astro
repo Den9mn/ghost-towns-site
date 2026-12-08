@@ -10,8 +10,8 @@ const towns = (await getCollection('towns', (x) => x.data.lang === lang)).sort((
 const articles = await getCollection('articles', (a) => a.data.lang === lang && (showDrafts || !a.data.draft));
 const byRegion = Object.groupBy ? Object.groupBy(towns, (x) => x.data.region) : towns.reduce((acc, x) => ((acc[x.data.region] ??= []).push(x), acc), {} as Record<string, typeof towns>);
 const intro = lang === 'es'
-  ? 'Archivo de campo de más de cien pueblos abandonados de España, documentados en la década de 1990 con fotografías, planos y testimonios de antiguos vecinos. Investigación, fotografía y edición de Dennis D. Neiman, a partir del manuscrito inédito «Pueblos Abandonados: Los Tesoros Ocultos de España» (2000).'
-  : "A field archive of more than one hundred abandoned villages in Spain, documented in the 1990s with photographs, hand-drawn plans and the memories of former residents. Research, photography and editing by Dennis D. Neiman, from the unpublished manuscript “Pueblos Abandonados: Los Tesoros Ocultos de España” (2000).";
+  ? 'Archivo de campo de más de cien pueblos abandonados de España, documentados en la década de 1990 con fotografías, planos y testimonios de antiguos vecinos. Investigación, fotografía y edición de Dennis D. Neiman.'
+  : "A field archive of more than one hundred abandoned villages in Spain, documented in the 1990s with photographs, hand-drawn plans and the memories of former residents. Research, photography and editing by Dennis D. Neiman.";
 ---
 <Base lang={lang} title={SITE_NAME[lang]} description={intro} altPath={lang === 'es' ? '/en/' : '/es/'}
   jsonld={[{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME[lang], inLanguage: lang, url: new URL(`/${lang}/`, Astro.site).toString(), description: intro, creator: { '@type': 'Person', name: 'Dennis D. Neiman' } }]}>
@@ -31,7 +31,7 @@ const intro = lang === 'es'
         ))}
       </>
     ))}
-    <p class="sig">— Dennis D. Neiman, {lang === 'es' ? 'introducción al manuscrito «Pueblos Abandonados: Los Tesoros Ocultos de España» (2000)' : 'introduction to the manuscript “Pueblos Abandonados: Los Tesoros Ocultos de España” (2000)'}</p>
+    <p class="sig">— Dennis D. Neiman, 2000</p>
   </div>
   <style>
     .intro { font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; max-width: 46em; }

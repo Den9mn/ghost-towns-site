@@ -16,7 +16,6 @@ access: "Forest track from Pareja (5 km, 272 m climb)"
 visited: "1990s"
 textBy: Dennis D. Neiman
 photosBy: Dennis D. Neiman
-bookChapter: "chapter “Hontanillas”, Castilla-La Mancha"
 images:
   - { src: /img/hontanillas/hontanillas-1.jpg, caption: "The white ruins of Hontanillas in the scrubland" }
   - { src: /img/hontanillas/hontanillas-bodegas.jpg, caption: "Entrances to the wine cellars dug into the slope, under the planted pines" }

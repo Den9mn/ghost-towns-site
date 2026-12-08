@@ -16,7 +16,6 @@ access: "Rural track between Pedro and Tiermes"
 visited: "1990s"
 textBy: Dennis D. Neiman
 photosBy: Dennis D. Neiman
-bookChapter: "chapter “Sotillos de Caracena y Rebollosa de Escuderos”, Castile and León"
 images:
   - { src: /img/sotillos-y-rebollosa/sotillos-1.jpg, caption: "Sotillos de Caracena: red-tiled roofs above the plain" }
   - { src: /img/sotillos-y-rebollosa/rebollosa-1.jpg, caption: "Rebollosa de Escuderos: sandstone walls in the grass" }
