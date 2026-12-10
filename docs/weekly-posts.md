@@ -33,7 +33,7 @@ Facts about real towns, people, dates and events must come from Dennis's first-h
 2. **Update.** Research what has happened since: census figures (INE), news, regional government and heritage sites, satellite imagery. Fill the "Current status" section with dated, cited facts.
 3. **Write** the Spanish and English versions with footnotes.
 
-Towns from Dennis's own field work (Soria and Guadalajara) can use his text and photos. For towns covered by other contributors, the old material is only a list of places: the page is written fresh from public sources, uses no one else's text or photos, and does not say Dennis visited.
+Every town in the 1990s material can be covered. Towns from Dennis's own field work (Soria and Guadalajara) can use his text and photos directly. For the other towns, the old chapters are reference material: the facts and leads in them guide the research, but the article is written fresh in new words, uses only Dennis's photos or openly licensed ones, and does not say Dennis visited the place himself.
 
 ## Order
 
