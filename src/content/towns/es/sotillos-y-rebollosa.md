@@ -16,7 +16,6 @@ access: "Camino rural entre Pedro y Tiermes"
 visited: "Década de 1990"
 textBy: Dennis D. Neiman
 photosBy: Dennis D. Neiman
-bookChapter: "capítulo «Sotillos de Caracena y Rebollosa de Escuderos», Castilla y León"
 images:
   - { src: /img/sotillos-y-rebollosa/sotillos-1.jpg, caption: "Sotillos de Caracena: tejados de teja roja sobre la llanura" }
   - { src: /img/sotillos-y-rebollosa/rebollosa-1.jpg, caption: "Rebollosa de Escuderos: muros de arenisca entre la hierba" }

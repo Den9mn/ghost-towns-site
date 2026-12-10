@@ -21,7 +21,6 @@ const towns = defineCollection({
     visited: z.string(),
     textBy: z.string(),
     photosBy: z.string(),
-    bookChapter: z.string(),
     images: z.array(z.object({ src: z.string(), caption: z.string(), kind: z.enum(['photo', 'plan']).default('photo') })),
     related: z.array(z.string()).default([]),
   }),
@@ -39,6 +38,9 @@ const articles = defineCollection({
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
     draft: z.boolean().default(false), // drafts build only in dev, never in production
+    // history = sourced reference article; essay = the author's own memories and opinions;
+    // fiction = invented narrative, always shown with a visible fiction label.
+    genre: z.enum(['history', 'essay', 'fiction']).default('history'),
     period: z.string(), // e.g. "1940–1985"
     keywords: z.array(z.string()).default([]),
     towns: z.array(z.string()).default([]), // town keys affected; town pages link back automatically
