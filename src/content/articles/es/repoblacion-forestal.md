@@ -24,7 +24,7 @@ sources:
   - text: "El Debate (19 de abril de 2026). «El pequeño pueblo soriano que vuelve a la vida después de registrar un censo de cero habitantes»."
     url: "https://www.eldebate.com/espana/castilla-y-leon/20260419/pequeno-pueblo-soriano-vuelve-vida-despues-registrar-censo-cero-habitantes_407315.html"
   - text: "Llamazares, Julio (1988). La lluvia amarilla. Barcelona: Seix Barral."
-  - text: "Neiman, Dennis D. et al. (2000). Pueblos Abandonados: Los Tesoros Ocultos de España. Manuscrito inédito, Ediciones Delfín. Capítulos «Vea», «Río Linares», «Hontanillas» y «Sierra Gorda»."
+  - text: "Neiman, Dennis D. (1990–2000). Notas de campo inéditas sobre Vea, Río Linares, Hontanillas y Sierra Gorda."
 ---
 
 ## Un plan para cubrir España de árboles
@@ -68,7 +68,7 @@ En una sola década los valles perdieron más de la mitad de su población. En l
 
 El mismo proceso se repitió en otras sierras. En la provincia de **Huesca**, el Patrimonio Forestal adquirió tierras y pueblos enteros entre 1950 y 1971, tras negociaciones difíciles y lo que Tarazona Grasa (2017) llama «expropiaciones voluntarias». También acabó vendido Ainielle, el pueblo del Pirineo que inspiró a Julio Llamazares *La lluvia amarilla* (1988), el retrato literario más conocido del último habitante de un pueblo abandonado (Satué Oliván, 2017).
 
-En **Guadalajara**, el pueblo de [Fraguas](/es/fraguas/), en la Sierra Gorda, fue expropiado en 1969 para plantar pinos y después usado por el ejército para maniobras, que terminaron de derribar sus casas (elDiario.es, 2023). En [Hontanillas](/es/hontanillas/), cerca de Pareja, el manuscrito de este archivo recoge que los pinos se plantaron hacia 1975, poco después de que se marchara su último vecino.
+En **Guadalajara**, el pueblo de [Fraguas](/es/fraguas/), en la Sierra Gorda, fue expropiado en 1969 para plantar pinos y después usado por el ejército para maniobras, que terminaron de derribar sus casas (elDiario.es, 2023). En [Hontanillas](/es/hontanillas/), cerca de Pareja, las notas de campo de Dennis D. Neiman recogen que los pinos se plantaron hacia 1975, poco después de que se marchara su último vecino.
 
 ## ¿Causa o consecuencia?
 

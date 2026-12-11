@@ -1,6 +1,6 @@
 ---
 import Base from './Base.astro';
-import { AUTHOR, SITE_NAME, BOOK, CONTACT_EMAIL, t } from '../lib/site';
+import { AUTHOR, SITE_NAME, CONTACT_EMAIL, t } from '../lib/site';
 import { getCollection, type CollectionEntry } from 'astro:content';
 interface Props { article: CollectionEntry<'articles'>; altPath?: string }
 const { article, altPath } = Astro.props;
@@ -13,7 +13,7 @@ const iso = (x: Date) => x.toISOString().slice(0, 10);
 const fmt = (x: Date) => x.toLocaleDateString(d.lang === 'es' ? 'es-ES' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const person = { '@type': 'Person', name: AUTHOR.name, jobTitle: d.lang === 'es' ? AUTHOR.roleEs : AUTHOR.roleEn, url: new URL(`/${d.lang}/${d.lang === 'es' ? 'acerca' : 'about'}/`, Astro.site).toString(), ...(AUTHOR.sameAs.length ? { sameAs: AUTHOR.sameAs } : {}) };
 const jsonld = [{
-  '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.lead, inLanguage: d.lang, url,
+  '@context': 'https://schema.org', '@type': d.genre === 'fiction' ? 'ShortStory' : 'Article', ...(d.genre !== 'history' ? { genre: d.genre } : {}), headline: d.title, description: d.lead, inLanguage: d.lang, url,
   mainEntityOfPage: url, datePublished: iso(d.published), dateModified: iso(d.updated ?? d.published),
   author: person, publisher: person, keywords: d.keywords.join(', '), temporalCoverage: d.period.replace('–', '/'),
   isPartOf: { '@type': 'WebSite', name: SITE_NAME[d.lang], url: new URL(`/${d.lang}/`, Astro.site).toString() },
@@ -39,10 +39,13 @@ const jsonld = [{
     .cite { background:var(--box); border:1px solid var(--line); padding:10px 12px; font-size:.85rem; }
     .note { font-size:.8rem; color:var(--muted); }
     .draft { background:#fff3cd; color:#664d03; border:1px solid #ffecb5; padding:6px 10px; }
+    .genre { background:var(--box); border-left:4px solid #b8860b; padding:6px 10px; font-size:.9rem; }
     @media (max-width:760px) { .wrap { flex-direction:column; } .infobox { width:100%; order:-1; } }
   </style>
   {d.draft && <p class="draft">DRAFT · not published</p>}
   <h1>{d.title}</h1>
+  {d.genre === 'fiction' && <p class="genre">{d.lang === 'es' ? 'Relato de ficción. Los personajes y hechos de este texto son inventados, aunque el lugar es real.' : 'Fiction. The people and events in this piece are invented, although the place is real.'}</p>}
+  {d.genre === 'essay' && <p class="genre">{d.lang === 'es' ? 'Ensayo personal: recuerdos y opiniones del autor.' : "Personal essay: the author's own memories and views."}</p>}
   <div class="sub">{L.articles} · {L.by} <a href={`/${d.lang}/${d.lang === 'es' ? 'acerca' : 'about'}/`} rel="author">{AUTHOR.name}</a> · {L.publishedOn} <time datetime={iso(d.published)}>{fmt(d.published)}</time>{d.updated && <> · {L.updatedOn} <time datetime={iso(d.updated)}>{fmt(d.updated)}</time></>}</div>
   <div class="wrap">
     <div class="body">
