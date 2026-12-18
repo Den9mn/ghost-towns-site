@@ -1,7 +1,7 @@
 export const AUTHOR = {
   name: 'Dennis D. Neiman',
-  roleEs: 'Investigador de campo, fotógrafo y editor del archivo',
-  roleEn: 'Field researcher, photographer and editor of the archive',
+  roleEs: 'Investigador de campo, fotógrafo y autor del archivo',
+  roleEn: 'Field researcher, photographer and author of the archive',
   sameAs: ['https://www.linkedin.com/in/dennisneiman/'] as string[], // add Instagram and Wikidata when they exist
 };
 
@@ -11,11 +11,6 @@ export const SITE_NAME = {
 };
 
 export const CONTACT_EMAIL = 'info@ghostpueblos.com';
-
-export const BOOK = {
-  title: 'Pueblos Abandonados: Los Tesoros Ocultos de España',
-  year: 2000,
-};
 
 // Set PUBLIC_NOINDEX=true to hide the site from search engines (e.g. on a staging copy).
 export const NOINDEX = (import.meta.env.PUBLIC_NOINDEX ?? 'false') === 'true';

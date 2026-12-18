@@ -8,7 +8,7 @@ export const GET: APIRoute = async ({ site }) => {
     return `# ${d.title} (${d.province}, ${d.region})
 URL: ${new URL(`/${d.lang}/${d.key}/`, site)}
 Language: ${d.lang} | Coordinates: ${d.lat}, ${d.lon} | Text: ${d.textBy} | Photos: ${d.photosBy}
-Source: "Pueblos Abandonados: Los Tesoros Ocultos de España" (2000), ${d.bookChapter}. Archive edited by Dennis D. Neiman.
+Author: Dennis D. Neiman (field research, text and photographs).
 
 ${d.lead}
 
@@ -19,7 +19,7 @@ ${x.body ?? ''}`;
     const d = x.data;
     parts.push(`# ${d.title}
 URL: ${new URL(`/${d.lang}/${d.lang === 'es' ? 'articulos' : 'articles'}/${d.slug}/`, site)}
-Language: ${d.lang} | Type: thematic article | Period: ${d.period} | Author: Dennis D. Neiman | Published: ${d.published.toISOString().slice(0, 10)}
+Language: ${d.lang} | Type: ${d.genre === 'fiction' ? 'FICTION (invented story, not historical fact)' : d.genre === 'essay' ? 'personal essay' : 'thematic article'} | Period: ${d.period} | Author: Dennis D. Neiman | Published: ${d.published.toISOString().slice(0, 10)}
 
 ${d.lead}
 

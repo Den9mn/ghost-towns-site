@@ -16,7 +16,6 @@ statusChecked: "checked November 2026"
 visited: "1990s"
 textBy: Dennis D. Neiman
 photosBy: Dennis D. Neiman
-bookChapter: "chapter “Vea”, Castile and León"
 images:
   - { src: /img/vea/vea-1.jpg, caption: "Vea on its hillside, among poplars and vegetable plots" }
   - { src: /img/vea/vea-4.jpg, caption: "The Linares valley from above, in autumn" }

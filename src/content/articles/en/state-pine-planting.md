@@ -24,7 +24,7 @@ sources:
   - text: "El Debate (19 de abril de 2026). «El pequeño pueblo soriano que vuelve a la vida después de registrar un censo de cero habitantes»."
     url: "https://www.eldebate.com/espana/castilla-y-leon/20260419/pequeno-pueblo-soriano-vuelve-vida-despues-registrar-censo-cero-habitantes_407315.html"
   - text: "Llamazares, Julio (1988). La lluvia amarilla. Barcelona: Seix Barral."
-  - text: "Neiman, Dennis D. et al. (2000). Pueblos Abandonados: Los Tesoros Ocultos de España. Unpublished manuscript, Ediciones Delfín. Chapters “Vea”, “Río Linares”, “Hontanillas” and “Sierra Gorda”."
+  - text: "Neiman, Dennis D. (1990–2000). Unpublished field notes on Vea, Río Linares, Hontanillas and Sierra Gorda."
 ---
 
 ## A plan to cover Spain with trees
@@ -68,7 +68,7 @@ In a single decade the valleys lost more than half their people. In the villages
 
 The same process played out in other mountain ranges. In the province of **Huesca**, the PFE acquired land and whole villages between 1950 and 1971, after hard negotiations and what Tarazona Grasa (2017) calls "voluntary expropriations". Ainielle, the Pyrenean village that inspired Julio Llamazares's novel *La lluvia amarilla* (*The Yellow Rain*, 1988), the best-known literary portrait of the last inhabitant of an abandoned village, was sold too (Satué Oliván, 2017).
 
-In **Guadalajara**, the village of [Fraguas](/en/fraguas/) in the Sierra Gorda was expropriated in 1969 to plant pines and later used by the army for exercises, which finished off its houses (elDiario.es, 2023). In [Hontanillas](/en/hontanillas/), near Pareja, this archive's manuscript records that pines were planted around 1975, shortly after its last resident left.
+In **Guadalajara**, the village of [Fraguas](/en/fraguas/) in the Sierra Gorda was expropriated in 1969 to plant pines and later used by the army for exercises, which finished off its houses (elDiario.es, 2023). In [Hontanillas](/en/hontanillas/), near Pareja, Dennis D. Neiman's field notes record that pines were planted around 1975, shortly after its last resident left.
 
 ## Cause or consequence?
 
