@@ -3,8 +3,8 @@ export const AUTHOR = {
   // The title Den chose; used in bylines, the footer and the Person structured data.
   roleEs: 'Investigador independiente sobre la despoblación rural en España',
   roleEn: 'Independent researcher on rural depopulation in Spain',
-  bioEs: 'Investigador independiente sobre la despoblación rural en España. Explora y fotografía pueblos abandonados de toda España desde 1995. Fundador y editor de Ghost Pueblos.',
-  bioEn: 'Independent researcher on rural depopulation in Spain. Exploring and photographing abandoned villages across Spain since 1995. Founder and editor of Ghost Pueblos.',
+  bioEs: 'Investigador independiente sobre la despoblación rural en España. Explora y fotografía pueblos abandonados de toda España desde 1995, un trabajo escrito a principios de los años 2000 y publicado ahora en Ghost Pueblos. Fundador y editor del archivo.',
+  bioEn: 'Independent researcher on rural depopulation in Spain. Exploring and photographing abandoned villages across Spain since 1995, work written up in the early 2000s and now published on Ghost Pueblos. Founder and editor of the archive.',
   sameAs: ['https://www.linkedin.com/in/dennisneiman/'] as string[], // add Instagram and Wikidata when they exist
 };
 
