@@ -24,7 +24,7 @@ sources:
   - text: "El Debate (19 de abril de 2026). «El pequeño pueblo soriano que vuelve a la vida después de registrar un censo de cero habitantes»."
     url: "https://www.eldebate.com/espana/castilla-y-leon/20260419/pequeno-pueblo-soriano-vuelve-vida-despues-registrar-censo-cero-habitantes_407315.html"
   - text: "Llamazares, Julio (1988). La lluvia amarilla. Barcelona: Seix Barral."
-  - text: "Neiman, Dennis D. (1990–2000). Unpublished field notes on Vea, Río Linares, Hontanillas and Sierra Gorda."
+  - text: "Neiman, Dennis D. (1995–2000). Unpublished field notes on Vea, Río Linares, Hontanillas and Sierra Gorda."
 ---
 
 ## A plan to cover Spain with trees

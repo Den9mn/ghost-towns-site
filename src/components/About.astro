@@ -5,23 +5,22 @@ interface Props { lang: 'es' | 'en' }
 const { lang } = Astro.props;
 const es = lang === 'es';
 const title = es ? 'Acerca del archivo' : 'About the archive';
-const desc = es
-  ? 'Dennis D. Neiman, investigador de campo y fotógrafo de los pueblos abandonados de Soria y Guadalajara en la década de 1990.'
-  : "Dennis D. Neiman, field researcher and photographer of the abandoned villages of Soria and Guadalajara in the 1990s.";
+const role = es ? AUTHOR.roleEs : AUTHOR.roleEn;
+const desc = `${AUTHOR.name}. ${es ? AUTHOR.bioEs : AUTHOR.bioEn}`;
 ---
 <Base lang={lang} title={title} description={desc} altPath={es ? '/en/about/' : '/es/acerca/'}
-  jsonld={[{ '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Person', name: AUTHOR.name, sameAs: AUTHOR.sameAs, url: AUTHOR.sameAs[0], jobTitle: es ? AUTHOR.roleEs : AUTHOR.roleEn, knowsAbout: ['Pueblos abandonados de España', 'Abandoned villages in Spain', 'Rural depopulation in Spain', 'Soria', 'Guadalajara'] } }]}>
+  jsonld={[{ '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Person', name: AUTHOR.name, sameAs: AUTHOR.sameAs, url: AUTHOR.sameAs[0], jobTitle: role, description: es ? AUTHOR.bioEs : AUTHOR.bioEn, knowsAbout: ['Pueblos abandonados de España', 'Abandoned villages in Spain', 'Rural depopulation in Spain', 'Despoblación rural en España'] } }]}>
   <h1>{title}</h1>
   {es ? (
     <>
-      <p><b>Dennis D. Neiman</b> pasó la década de 1990 recorriendo a pie los pueblos que se habían quedado sin habitantes en las provincias de Soria y Guadalajara. Fotografió sus casas, escuelas y molinos, anotó lo que quedaba en pie y entrevistó a antiguos vecinos que aún recordaban la vida en ellos.</p>
-      <p>Este archivo publica por primera vez ese trabajo de campo, en español y en inglés, junto con el estado actual de cada pueblo y artículos de fondo sobre las causas del abandono.</p>
+      <p><b>Dennis D. Neiman</b> es investigador independiente sobre la despoblación rural en España, y fundador y editor de Ghost Pueblos. Explora y fotografía pueblos abandonados desde 1995 y, en un momento u otro, ha recorrido casi todas las provincias españolas. Ha fotografiado pueblos por toda Andalucía y ha explorado Mallorca y los Pirineos, además de Soria y Guadalajara.</p>
+      <p>Este archivo publica ese trabajo de campo por primera vez, en español y en inglés, empezando por Soria y Guadalajara. Reúne fotografías, notas y testimonios de antiguos vecinos con el estado actual de cada pueblo y artículos de fondo sobre las causas del abandono.</p>
       <p>Perfil: <a href="https://www.linkedin.com/in/dennisneiman/" rel="me author">Dennis D. Neiman en LinkedIn</a></p>
     </>
   ) : (
     <>
-      <p><b>Dennis D. Neiman</b> spent the 1990s walking to the villages of Soria and Guadalajara that had lost all their inhabitants. He photographed their houses, schools and mills, recorded what was still standing, and interviewed former residents who still remembered life there.</p>
-      <p>This archive publishes that field work for the first time, in Spanish and English, together with the current status of each village and background articles on why they emptied.</p>
+      <p><b>Dennis D. Neiman</b> is an independent researcher on rural depopulation in Spain, and the founder and editor of Ghost Pueblos. Neiman has explored and photographed abandoned villages since 1995, reaching almost every Spanish province at one time or another. That work includes photographing villages across Andalusia and exploring Mallorca and the Pyrenees, as well as Soria and Guadalajara.</p>
+      <p>This archive publishes that field work for the first time, in Spanish and English, starting with Soria and Guadalajara. It brings together photographs, notes and the memories of former residents with the current status of each village and background articles on why they emptied.</p>
       <p>Profile: <a href="https://www.linkedin.com/in/dennisneiman/" rel="me author">Dennis D. Neiman on LinkedIn</a></p>
     </>
   )}

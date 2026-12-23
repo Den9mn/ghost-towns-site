@@ -1,6 +1,6 @@
 ---
 import Base from './Base.astro';
-import { AUTHOR, SITE_NAME, CONTACT_EMAIL, t } from '../lib/site';
+import { AUTHOR, roleInline, SITE_NAME, CONTACT_EMAIL, t } from '../lib/site';
 import { getCollection, type CollectionEntry } from 'astro:content';
 interface Props { article: CollectionEntry<'articles'>; altPath?: string }
 const { article, altPath } = Astro.props;
@@ -46,7 +46,7 @@ const jsonld = [{
   <h1>{d.title}</h1>
   {d.genre === 'fiction' && <p class="genre">{d.lang === 'es' ? 'Relato de ficción. Los personajes y hechos de este texto son inventados, aunque el lugar es real.' : 'Fiction. The people and events in this piece are invented, although the place is real.'}</p>}
   {d.genre === 'essay' && <p class="genre">{d.lang === 'es' ? 'Ensayo personal: recuerdos y opiniones del autor.' : "Personal essay: the author's own memories and views."}</p>}
-  <div class="sub">{L.articles} · {L.by} <a href={`/${d.lang}/${d.lang === 'es' ? 'acerca' : 'about'}/`} rel="author">{AUTHOR.name}</a> · {L.publishedOn} <time datetime={iso(d.published)}>{fmt(d.published)}</time>{d.updated && <> · {L.updatedOn} <time datetime={iso(d.updated)}>{fmt(d.updated)}</time></>}</div>
+  <div class="sub">{L.articles} · {L.by} <a href={`/${d.lang}/${d.lang === 'es' ? 'acerca' : 'about'}/`} rel="author">{AUTHOR.name}</a>, {roleInline(d.lang)} · {L.publishedOn} <time datetime={iso(d.published)}>{fmt(d.published)}</time>{d.updated && <> · {L.updatedOn} <time datetime={iso(d.updated)}>{fmt(d.updated)}</time></>}</div>
   <div class="wrap">
     <div class="body">
       <p class="lead">{d.lead}</p>

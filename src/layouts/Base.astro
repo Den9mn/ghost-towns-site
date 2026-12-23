@@ -1,5 +1,5 @@
 ---
-import { SITE_NAME, NOINDEX, CONTACT_EMAIL, t } from '../lib/site';
+import { roleInline, SITE_NAME, NOINDEX, CONTACT_EMAIL, t } from '../lib/site';
 interface Props {
   lang: 'es' | 'en';
   title: string;
@@ -87,8 +87,8 @@ const L = t[lang];
   </script>
   <footer>
     {lang === 'es'
-      ? <p>Archivo de campo de pueblos abandonados de España, 1990–2000. Investigación, fotografía y edición: <a href="https://www.linkedin.com/in/dennisneiman/" rel="author">Dennis D. Neiman</a>. Contacto: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
-      : <p>Field archive of Spain's abandoned villages, 1990–2000. Research, photography and editing: <a href="https://www.linkedin.com/in/dennisneiman/" rel="author">Dennis D. Neiman</a>. Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>}
+      ? <p>Archivo de campo de pueblos abandonados de España. Investigación, fotografía y edición: <a href="https://www.linkedin.com/in/dennisneiman/" rel="author">Dennis D. Neiman</a>, {roleInline('es')}. Contacto: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+      : <p>Field archive of Spain's abandoned villages. Research, photography and editing: <a href="https://www.linkedin.com/in/dennisneiman/" rel="author">Dennis D. Neiman</a>, {roleInline('en')}. Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>}
   </footer>
 </body>
 </html>

@@ -1,8 +1,17 @@
 export const AUTHOR = {
   name: 'Dennis D. Neiman',
-  roleEs: 'Investigador de campo, fotógrafo y autor del archivo',
-  roleEn: 'Field researcher, photographer and author of the archive',
+  // The title Den chose; used in bylines, the footer and the Person structured data.
+  roleEs: 'Investigador independiente sobre la despoblación rural en España',
+  roleEn: 'Independent researcher on rural depopulation in Spain',
+  bioEs: 'Investigador independiente sobre la despoblación rural en España. Explora y fotografía pueblos abandonados de toda España desde 1995. Fundador y editor de Ghost Pueblos.',
+  bioEn: 'Independent researcher on rural depopulation in Spain. Exploring and photographing abandoned villages across Spain since 1995. Founder and editor of Ghost Pueblos.',
   sameAs: ['https://www.linkedin.com/in/dennisneiman/'] as string[], // add Instagram and Wikidata when they exist
+};
+
+// The title mid-sentence, after the name.
+export const roleInline = (lang: 'es' | 'en') => {
+  const r = lang === 'es' ? AUTHOR.roleEs : AUTHOR.roleEn;
+  return r[0].toLowerCase() + r.slice(1);
 };
 
 export const SITE_NAME = {

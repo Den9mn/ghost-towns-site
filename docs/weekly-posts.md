@@ -33,13 +33,13 @@ Facts about real towns, people, dates and events must come from Dennis's first-h
 2. **Update.** Research what has happened since: census figures (INE), news, regional government and heritage sites, satellite imagery. Fill the "Current status" section with dated, cited facts.
 3. **Write** the Spanish and English versions with footnotes.
 
-Every town in the 1990s material can be covered. Towns from Dennis's own field work (Soria and Guadalajara) can use his text and photos directly. For the other towns, the old chapters are reference material: the facts and leads in them guide the research, but the article is written fresh in new words, uses only Dennis's photos or openly licensed ones, and does not say Dennis visited the place himself.
+Every town in the 1990s material can be covered. Dennis's own chapters (Soria and Guadalajara) can be used directly, text and photos. (Dennis's field work is wider: across Spain since 1995. Name a visit to a specific town only once Dennis confirms it.) For the other towns, the old chapters are reference material: the facts and leads in them guide the research, but the article is written fresh in new words, uses only Dennis's photos or openly licensed ones, and does not say Dennis visited the place himself.
 
 ## Order
 
 One town most weeks, with a theme article or essay about every fourth week. At one post a week the 85 towns take about two years; two a week takes about a year.
 
-**First: Dennis's own towns** (Soria, Guadalajara). Live: Vea, Villarijo, Hontanillas, Salinas de Olmeda, Sotillos y Rebollosa. Next: Peñazcurna, the Río Linares villages, Sierra Gorda (Fraguas and neighbours).
+**First: the towns in Dennis's own chapters** (Soria, Guadalajara). Live: Vea, Villarijo, Hontanillas, Salinas de Olmeda, Sotillos y Rebollosa. Next: Peñazcurna, the Río Linares villages, Sierra Gorda (Fraguas and neighbours).
 
 **Then the rest, region by region:**
 
