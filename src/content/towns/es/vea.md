@@ -16,7 +16,6 @@ statusChecked: "comprobado en noviembre de 2026"
 visited: "Década de 1990"
 textBy: Dennis D. Neiman
 photosBy: Dennis D. Neiman
-bookChapter: "capítulo «Vea», Castilla y León"
 images:
   - { src: /img/vea/vea-1.jpg, caption: "Vea en la ladera, entre chopos y huertas" }
   - { src: /img/vea/vea-4.jpg, caption: "El valle del río Linares desde lo alto, en otoño" }

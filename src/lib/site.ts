@@ -1,8 +1,17 @@
 export const AUTHOR = {
   name: 'Dennis D. Neiman',
-  roleEs: 'Investigador de campo, fotógrafo y editor del archivo',
-  roleEn: 'Field researcher, photographer and editor of the archive',
+  // The title Den chose; used in bylines, the footer and the Person structured data.
+  roleEs: 'Investigador independiente sobre la despoblación rural en España',
+  roleEn: 'Independent researcher on rural depopulation in Spain',
+  bioEs: 'Investigador independiente sobre la despoblación rural en España. Explora y fotografía pueblos abandonados de toda España desde 1995, un trabajo escrito a principios de los años 2000 y publicado ahora en Ghost Pueblos. Fundador y editor del archivo.',
+  bioEn: 'Independent researcher on rural depopulation in Spain. Exploring and photographing abandoned villages across Spain since 1995, work written up in the early 2000s and now published on Ghost Pueblos. Founder and editor of the archive.',
   sameAs: ['https://www.linkedin.com/in/dennisneiman/'] as string[], // add Instagram and Wikidata when they exist
+};
+
+// The title mid-sentence, after the name.
+export const roleInline = (lang: 'es' | 'en') => {
+  const r = lang === 'es' ? AUTHOR.roleEs : AUTHOR.roleEn;
+  return r[0].toLowerCase() + r.slice(1);
 };
 
 export const SITE_NAME = {
@@ -11,11 +20,6 @@ export const SITE_NAME = {
 };
 
 export const CONTACT_EMAIL = 'info@ghostpueblos.com';
-
-export const BOOK = {
-  title: 'Pueblos Abandonados: Los Tesoros Ocultos de España',
-  year: 2000,
-};
 
 // Set PUBLIC_NOINDEX=true to hide the site from search engines (e.g. on a staging copy).
 export const NOINDEX = (import.meta.env.PUBLIC_NOINDEX ?? 'false') === 'true';

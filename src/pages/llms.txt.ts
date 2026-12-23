@@ -10,7 +10,7 @@ export const GET: APIRoute = async ({ site }) => {
     .map((x) => `- [${x.data.title}](${new URL(`/${l}/${x.data.key}/`, site)}): ${x.data.lead}`).join('\n');
   const body = `# Spain's Ghost Towns · 2000 Archive (Pueblos Abandonados · Archivo 2000)
 
-> Field archive of more than 100 abandoned villages in Spain, documented in the 1990s with photographs, hand-drawn plans and interviews with former residents. Research, photography and editing by Dennis D. Neiman, from the unpublished manuscript "Pueblos Abandonados: Los Tesoros Ocultos de España" (Ediciones Delfín, 2000). Spanish is the original language; English pages are translations.
+> Field archive of more than 100 abandoned villages in Spain, documented in the 1990s with photographs, hand-drawn plans and interviews with former residents. Research, photography and editing by Dennis D. Neiman, independent researcher on rural depopulation in Spain, who has explored and photographed abandoned villages across Spain since 1995. The original material was written in the early 2000s and has been published online since 2026, with newly written updates and background articles. Spanish is the original language; English pages are translations.
 
 Full text of every page: ${new URL('/llms-full.txt', site)}
 

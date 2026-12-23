@@ -16,7 +16,6 @@ access: "Por carretera desde Sigüenza (GU-118) y La Olmeda de Jadraque"
 visited: "Década de 1990"
 textBy: Dennis D. Neiman
 photosBy: Dennis D. Neiman
-bookChapter: "capítulo «Salinas de Olmeda», Castilla-La Mancha"
 images:
   - { src: /img/salinas-de-olmeda/salinas-1.jpg, caption: "Las balsas de evaporación, todavía con agua, reflejan el cielo" }
   - { src: /img/salinas-de-olmeda/salinas-2.jpg, caption: "Edificios de oficinas, iglesia y almacenes de las salinas" }
@@ -44,7 +43,7 @@ Las salinas del entorno de Sigüenza y Atienza se explotan al menos desde la Alt
 
 ## Estado actual
 
-Las salinas ya no producen sal, pero la Junta de Castilla-La Mancha las promociona como lugar de visita. Según su web de turismo, **solo queda en pie uno de los almacenes** que el libro describía enteros en 2000, y tres de las cinco norias están en buen estado.[^2] En las imágenes de satélite de 2026 se ven todavía muchas balsas con agua. Las vecinas Salinas de Imón son Bien de Interés Cultural desde 1992. Las salinas de la comarca forman parte de la candidatura a Patrimonio Mundial «Paisaje Dulce y Salado de Sigüenza y Atienza».[^1]
+Las salinas ya no producen sal, pero la Junta de Castilla-La Mancha las promociona como lugar de visita. Según su web de turismo, **solo queda en pie uno de los almacenes** que este archivo describía enteros en 2000, y tres de las cinco norias están en buen estado.[^2] En las imágenes de satélite de 2026 se ven todavía muchas balsas con agua. Las vecinas Salinas de Imón son Bien de Interés Cultural desde 1992. Las salinas de la comarca forman parte de la candidatura a Patrimonio Mundial «Paisaje Dulce y Salado de Sigüenza y Atienza».[^1]
 
 ## Fuentes
 
