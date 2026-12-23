@@ -36,10 +36,11 @@ const jsonld = [{
     .body :global(th), .body :global(td) { border:1px solid var(--line); padding:4px 8px; }
     .body :global(th) { background:var(--head); }
     .refs { font-size:.85rem; }
+    @media (max-width:760px) { .wrap { align-items:stretch; } .body :global(table) { display:block; max-width:100%; overflow-x:auto; } .refs { overflow-wrap:anywhere; } }
     .cite { background:var(--box); border:1px solid var(--line); padding:10px 12px; font-size:.85rem; }
     .note { font-size:.8rem; color:var(--muted); }
     .draft { background:#fff3cd; color:#664d03; border:1px solid #ffecb5; padding:6px 10px; }
-    @media (max-width:760px) { .wrap { flex-direction:column; align-items:stretch; } .body :global(table) { display:block; max-width:100%; overflow-x:auto; } .refs { overflow-wrap:anywhere; } .infobox { width:100%; order:-1; } }
+    @media (max-width:760px) { .wrap { flex-direction:column; } .infobox { width:100%; order:-1; } }
   </style>
   {d.draft && <p class="draft">DRAFT · not published</p>}
   <h1>{d.title}</h1>
