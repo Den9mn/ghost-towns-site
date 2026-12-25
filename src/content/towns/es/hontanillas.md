@@ -16,7 +16,6 @@ access: "Pista forestal desde Pareja (5 km, 272 m de desnivel)"
 visited: "Década de 1990"
 textBy: Dennis D. Neiman
 photosBy: Dennis D. Neiman
-bookChapter: "capítulo «Hontanillas», Castilla-La Mancha"
 images:
   - { src: /img/hontanillas/hontanillas-1.jpg, caption: "Las ruinas blancas de Hontanillas entre el monte" }
   - { src: /img/hontanillas/hontanillas-bodegas.jpg, caption: "Entradas a las bodegas excavadas en la ladera, bajo los pinos de repoblación" }

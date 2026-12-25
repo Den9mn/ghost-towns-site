@@ -16,7 +16,6 @@ access: "Pista forestal de 25 km desde Taniñe, o a pie desde Peñazcurna"
 visited: "Década de 1990"
 textBy: Dennis D. Neiman
 photosBy: Dennis D. Neiman
-bookChapter: "capítulo «Villarijo», Castilla y León"
 images:
   - { src: /img/villarijo/villarijo-1.jpg, caption: "Los tejados de Villarijo sobre el valle del Linares" }
   - { src: /img/villarijo/villarijo-2.jpg, caption: "Casa de varias plantas, con muros de piedra y adobe" }

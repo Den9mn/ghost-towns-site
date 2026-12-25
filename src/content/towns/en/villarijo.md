@@ -16,7 +16,6 @@ access: "25 km forest track from Taniñe, or on foot from Peñazcurna"
 visited: "1990s"
 textBy: Dennis D. Neiman
 photosBy: Dennis D. Neiman
-bookChapter: "chapter “Villarijo”, Castile and León"
 images:
   - { src: /img/villarijo/villarijo-1.jpg, caption: "The roofs of Villarijo above the Linares valley" }
   - { src: /img/villarijo/villarijo-2.jpg, caption: "A multi-storey house of stone and adobe" }
